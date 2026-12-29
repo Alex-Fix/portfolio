@@ -27,7 +27,8 @@ Personal portfolio site of Alex Papish for `alexfix.dev`. Repo `Alex-Fix/portfol
 
 ## Product rules
 
-- No cookies, trackers or third-party requests. Fonts, images and scripts come from our own origin.
+- Fonts, images and scripts come from our own origin. The one exception, approved by the owner, is Google Analytics: nothing is requested from Google and no cookie is set until the visitor accepts (`shared/analytics.ts`). No other cookies, trackers or third-party requests.
+- A change to what analytics collects updates the privacy notice (`sections/privacy`).
 - Keep the policy in `public/_headers` strict; loosening it needs the owner.
 - The real text is in the prerendered HTML and readable without JavaScript.
 - Usable at 360 px wide, by keyboard, with 44 px touch targets and with reduced motion.

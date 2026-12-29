@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { Os } from '../../os/os';
+import { Analytics } from '../../shared/analytics';
 import { scrollProgress } from '../../shared/scroll-progress';
 
 /** The same condition as in try-os.scss: room for the desktop to open out of the laptop. */
@@ -31,6 +32,7 @@ export class TryOs {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly document = inject(DOCUMENT);
+  private readonly analytics = inject(Analytics);
   /** Set by the Open button: focus goes into AlexOS once it has opened. */
   private entering = false;
 
@@ -71,6 +73,7 @@ export class TryOs {
     const top = this.host.getBoundingClientRect().top + window.scrollY;
     const distance = this.host.offsetHeight - window.innerHeight;
     this.entering = true;
+    this.analytics.alexOsOpened();
     window.scrollTo({ top: top + distance * 0.8, behavior: 'smooth' });
   }
 

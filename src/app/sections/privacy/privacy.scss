@@ -1,0 +1,24 @@
+.privacy {
+  padding-top: 0;
+  color: var(--dim);
+  font-size: 0.9375rem;
+}
+
+summary,
+button {
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+summary {
+  padding: 0.625rem 0;
+}
+
+button {
+  padding: 0;
+  color: var(--gold-light);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+}

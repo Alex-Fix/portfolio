@@ -1,0 +1,32 @@
+@if (analytics.enabled()) {
+  <div class="wrap privacy" id="privacy">
+    <details>
+      <summary>Privacy</summary>
+      <p>
+        This site is run by {{ profile.fullName }} (<a [href]="'mailto:' + profile.email">{{
+          profile.email
+        }}</a
+        >). It is hosted on Cloudflare, which processes your IP address to deliver the pages.
+      </p>
+      <p>
+        Hosting is needed to run the site, which is my legitimate interest. Analytics happens only
+        with your consent, so that I can see what is read and improve the site.
+      </p>
+      <p>
+        If you accept, Google Analytics records your visit: pages viewed, how long you stay, which
+        site you came from, clicks on the CV, contact and project links, use of AlexOS, your browser
+        and device, and your approximate location. It sets cookies named _ga and _ga_*, which last
+        up to two years; Google keeps the visit data for two months, apart from totals. Google
+        processes this data for me and may do so in the United States, under the UK–US data bridge.
+        Advertising features are off.
+      </p>
+      <p>
+        If you decline, nothing is sent to Google. Your answer is kept in this browser for six
+        months. You can withdraw or change it here at any time; data already collected is not
+        deleted by that. You may ask me to see or delete your data, or to limit or stop its use, and
+        you can complain to the Information Commissioner’s Office.
+      </p>
+    </details>
+    <button type="button" (click)="analytics.asking.set(true)">Cookie settings</button>
+  </div>
+}
