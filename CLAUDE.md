@@ -43,6 +43,11 @@ Personal portfolio site of Alex Papish for `alexfix.dev`. Repo `Alex-Fix/portfol
 - Backlog -> Todo -> In Progress -> Done -> Released. Agents propose in Backlog; **only the owner moves a ticket to Todo**.
 - Ids: project `PVT_kwHOA3awFM4Bxe3-`, Status field `PVTSSF_lAHOA3awFM4Bxe3-zhvWvuA`; Backlog `4c67f4a5`, Todo `7ae1c17b`, In Progress `fac35e6d`, Done `4262899a`, Released `d74cbed7`.
 
+## Releases
+
+- A tag `v<package.json version>` on `main` runs `release.yml`: all checks, then a GitHub Release with `portfolio-site.zip`.
+- **Tag or release only when the owner asks, each time.**
+
 ## Dev server
 
 - `npm start -- --host 0.0.0.0 --port 4360`. The CV PDF and `llms.txt` exist only in a build (`node scripts/serve.mjs` after `npm run build`). Never use 4200 (Morph's dev site). Browser tests use 4350.
