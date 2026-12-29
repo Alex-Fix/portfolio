@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
 
 /** Turns analytics on with a made-up ID and stands in for Google, so nothing leaves the machine. */
-async function withAnalytics(page: Page): Promise<string[]> {
+async function withAnalytics(page: Page, id = 'G-TEST'): Promise<string[]> {
   const asked: string[] = [];
   await page.route('https://www.googletagmanager.com/**', (route) => {
     asked.push(route.request().url());
@@ -13,8 +13,8 @@ async function withAnalytics(page: Page): Promise<string[]> {
     async (route) => {
       const response = await route.fetch();
       const body = (await response.text()).replace(
-        /name="ga-id" content=""/,
-        'name="ga-id" content="G-TEST"',
+        /name="ga-id" content="[^"]*"/,
+        `name="ga-id" content="${id}"`,
       );
       await route.fulfill({ response, body });
     },
@@ -32,6 +32,7 @@ const events = (page: Page) =>
 const question = (page: Page) => page.getByRole('region', { name: 'Analytics cookies' });
 
 test('asks nothing and shows no notice without a measurement ID', async ({ page }) => {
+  await withAnalytics(page, '');
   await page.goto('/');
   await page.waitForLoadState('networkidle');
 
@@ -78,4 +79,19 @@ test('remembers a refusal and lets it be changed', async ({ page }) => {
   await page.getByRole('button', { name: 'Cookie settings' }).click();
   await question(page).getByRole('button', { name: 'Accept' }).click();
   await page.waitForFunction(() => 'gaRan' in window);
+});
+
+test('applies a refusal made in another tab', async ({ context, page }) => {
+  await withAnalytics(page);
+  await page.goto('/');
+  await question(page).getByRole('button', { name: 'Accept' }).click();
+  const other = await context.newPage();
+  await withAnalytics(other);
+  await other.goto('/');
+  await other.getByRole('button', { name: 'Cookie settings' }).click();
+  await question(other).getByRole('button', { name: 'Decline' }).click();
+
+  await page.waitForFunction(
+    () => (window as unknown as Record<string, unknown>)['ga-disable-G-TEST'] === true,
+  );
 });

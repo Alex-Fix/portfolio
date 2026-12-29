@@ -7,6 +7,8 @@ type Params = Record<string, string>;
 type GaWindow = Window & { dataLayer?: unknown[] } & Record<string, unknown>;
 
 const KEY = 'analytics-consent';
+/** An answer is asked for again after six months. */
+const LASTS = 182 * 24 * 60 * 60 * 1000;
 const projectUrls = new Set(projects.flatMap((project) => project.links.map((link) => link.url)));
 
 /** The event a followed link counts as, if any. */
@@ -44,6 +46,16 @@ export class Analytics {
       this.choice.set(stored);
       this.asking.set(stored === null);
       if (stored === 'granted') this.start();
+      else this.stop();
+      // An answer given or removed in another tab applies here too.
+      window.addEventListener('storage', (change) => {
+        if (change.key !== KEY && change.key !== null) return;
+        const choice = this.read();
+        this.choice.set(choice);
+        this.asking.set(choice === null);
+        if (choice === 'granted') this.start();
+        else this.stop();
+      });
       this.document.addEventListener('click', (event) => this.clicked(event));
     });
   }
@@ -52,7 +64,7 @@ export class Analytics {
     this.choice.set(choice);
     this.asking.set(false);
     try {
-      localStorage.setItem(KEY, choice);
+      localStorage.setItem(KEY, `${choice}:${Date.now()}`);
     } catch {
       // Storage is blocked: the answer lasts for this visit only.
     }
@@ -84,10 +96,18 @@ export class Analytics {
     if (this.loaded) return;
     this.loaded = true;
     window_.dataLayer ??= [];
+    this.gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
     this.gtag('js', new Date());
     this.gtag('config', this.id, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      // Cookies for this host only, so the other alexfix.dev sites never receive them.
+      cookie_domain: 'none',
     });
     const script = this.document.createElement('script');
     script.async = true;
@@ -116,8 +136,9 @@ export class Analytics {
 
   private read(): Choice | null {
     try {
-      const value = localStorage.getItem(KEY);
-      return value === 'granted' || value === 'denied' ? value : null;
+      const [value, at] = localStorage.getItem(KEY)?.split(':') ?? [];
+      if (value !== 'granted' && value !== 'denied') return null;
+      return Date.now() - Number(at) < LASTS ? value : null;
     } catch {
       return null;
     }

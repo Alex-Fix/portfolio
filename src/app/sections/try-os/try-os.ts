@@ -50,7 +50,6 @@ export class TryOs {
         this.progress.set(progress);
         this.live.set(query.matches ? inside : top < view / 2 && bottom > view / 2);
         this.document.body.classList.toggle('in-os', inside);
-        if (inside) this.analytics.alexOsOpened();
         if (inside && this.entering) {
           this.entering = false;
           setTimeout(() => this.focus('app-os'));
@@ -74,6 +73,7 @@ export class TryOs {
     const top = this.host.getBoundingClientRect().top + window.scrollY;
     const distance = this.host.offsetHeight - window.innerHeight;
     this.entering = true;
+    this.analytics.alexOsOpened();
     window.scrollTo({ top: top + distance * 0.8, behavior: 'smooth' });
   }
 
