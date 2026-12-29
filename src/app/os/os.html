@@ -1,0 +1,149 @@
+<div class="wall"></div>
+
+@if (locked()) {
+  <button type="button" class="lock" (click)="unlock()">
+    <span class="time">{{ time() }}</span>
+    <span class="who">
+      <img src="img/alex-papish.jpg" alt="" width="96" height="96" />
+      <b>{{ profile.name }}</b>
+      <span>{{ profile.jobTitle }}<br />Click or press Enter to unlock</span>
+    </span>
+  </button>
+} @else {
+  <div class="top">
+    @for (item of menuNames; track item.id) {
+      <button
+        type="button"
+        [attr.aria-label]="item.name"
+        [attr.aria-expanded]="menu() === item.id"
+        (click)="toggle(item.id)"
+      >
+        {{ item.label }}
+      </button>
+    }
+    <button type="button" class="end" aria-label="Search" (click)="search()">Search ⌘K</button>
+    <span>{{ time() }}</span>
+  </div>
+  @if (menu(); as name) {
+    <div class="menu glass">
+      @for (item of menus[name]; track item.label) {
+        <button type="button" (click)="choose(item)">{{ item.label }}</button>
+      }
+    </div>
+  }
+
+  <div class="widgets">
+    <button type="button" class="glass" (click)="open('morph')">
+      <small>Privacy</small><strong>0</strong>files uploaded by Morph
+    </button>
+    <button type="button" class="glass" (click)="open('git')">
+      <small>Latest commit</small><b>Morph: search, instant answers, file actions</b>
+    </button>
+    <button type="button" class="glass" (click)="open('skills')">
+      <small>Core stack</small><b>.NET · Angular · DevOps</b>
+    </button>
+    <button type="button" class="glass" (click)="startTour()">
+      <small>New here?</small><b>Take the guided tour</b>
+    </button>
+  </div>
+
+  <div class="home">
+    @for (app of homeApps; track app.id) {
+      <button type="button" (click)="open(app.id)">
+        <img [src]="'icons/' + app.id + '.svg'" alt="" width="60" height="60" />
+        {{ app.label }}
+      </button>
+    }
+  </div>
+
+  <nav
+    class="dock glass"
+    aria-label="Dock"
+    (pointermove)="magnify($event)"
+    (pointerleave)="magnify(null)"
+  >
+    @for (app of dock; track app.id) {
+      <button
+        type="button"
+        [attr.aria-label]="app.label"
+        [title]="app.label"
+        (click)="open(app.id)"
+      >
+        <img [src]="'icons/' + app.id + '.svg'" alt="" width="44" height="44" />
+      </button>
+    }
+  </nav>
+
+  @for (window of store.windows(); track window.id) {
+    <section
+      class="win glass"
+      [class.front]="store.front() === window.id"
+      [class.max]="window.maximised"
+      [hidden]="window.minimised"
+      [style.left.px]="window.x"
+      [style.top.px]="window.y"
+      [style.width.px]="window.width"
+      [style.height.px]="window.height"
+      [style.z-index]="window.z"
+      [attr.aria-label]="app(window).title"
+      (pointerdown)="store.focus(window.id)"
+      (focusin)="store.focus(window.id)"
+    >
+      <div class="title" (pointerdown)="drag($event, window, 'move')">
+        <button type="button" class="close" aria-label="Close" (click)="store.close(window.id)">
+          ×
+        </button>
+        <button type="button" class="min" aria-label="Minimise" (click)="store.minimise(window.id)">
+          –
+        </button>
+        <button
+          type="button"
+          class="zoom"
+          aria-label="Zoom"
+          (click)="store.toggleMaximised(window.id)"
+        >
+          +
+        </button>
+        <span>{{ app(window).title }}</span>
+      </div>
+      <div class="body" [class.mono]="window.id === 'term' || window.id === 'git'">
+        <app-os-content
+          [app]="window.id"
+          (openApp)="open($event)"
+          (wallpaper)="wall.set($event)"
+          (light)="light.set($event)"
+        />
+      </div>
+      <i class="grip" (pointerdown)="drag($event, window, 'resize')"></i>
+    </section>
+  }
+
+  @if (spotlight()) {
+    <div class="spotlight glass" role="dialog" aria-label="Search AlexOS">
+      <input
+        #searchField
+        aria-label="Search apps"
+        placeholder="Search"
+        [value]="query()"
+        (input)="type(searchField.value)"
+      />
+      @for (app of hits(); track app.id) {
+        <button type="button" [class.selected]="$index === selected()" (click)="open(app.id)">
+          <img [src]="'icons/' + app.id + '.svg'" alt="" width="28" height="28" />{{ app.title }}
+        </button>
+      } @empty {
+        <p>Nothing found.</p>
+      }
+    </div>
+  }
+
+  @if (step() >= 0) {
+    <div class="tour glass" role="status">
+      <span>{{ tourText() }}</span>
+      <button type="button" class="next" (click)="showStep(step() + 1)">
+        {{ lastStep() ? 'Done' : 'Next' }}
+      </button>
+      <button type="button" aria-label="End tour" (click)="showStep(-1)">✕</button>
+    </div>
+  }
+}

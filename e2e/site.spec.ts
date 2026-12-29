@@ -152,3 +152,39 @@ test('does not pin the chip on a short screen', async ({ page }) => {
   await page.locator('.info').scrollIntoViewIfNeeded();
   await expect(page.locator('.info')).toBeInViewport();
 });
+
+test('opens AlexOS from the button and uses it', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto('/');
+  await page.locator('#alexos').scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Open AlexOS' }).click();
+  const os = page.locator('app-os');
+  await expect(os.locator('.top')).toBeVisible();
+
+  await os.getByRole('button', { name: 'Search', exact: true }).click();
+  await os.getByRole('textbox', { name: 'Search apps' }).fill('term');
+  await page.keyboard.press('Enter');
+  const input = os.getByRole('textbox', { name: 'Terminal input' });
+  await input.fill('projects');
+  await input.press('Enter');
+  await expect(os.locator('.term pre')).toContainText('cipheroom');
+
+  await page.keyboard.press('Escape');
+  await expect(os.getByRole('region', { name: 'alex: zsh' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Leave AlexOS ↓' }).click();
+  await expect(page.locator('body')).not.toHaveClass(/in-os/);
+  expect(errors).toEqual([]);
+});
+
+test('shows AlexOS framed, without the scroll effect, with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('#alexos .device').scrollIntoViewIfNeeded();
+
+  await expect(page.locator('app-os .top')).toBeVisible();
+  await expect(page.locator('#alexos .stage')).toHaveCSS('position', 'relative');
+});

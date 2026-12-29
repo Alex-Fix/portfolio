@@ -1,0 +1,152 @@
+@switch (app()) {
+  @case ('about') {
+    <img class="photo" src="img/alex-papish.jpg" [alt]="profile.fullName" width="96" height="96" />
+    <h3 class="big">{{ profile.name }}</h3>
+    <p class="muted">{{ profile.about[0] }}</p>
+    <button type="button" class="pill" (click)="openApp.emit('mail')">Get in touch</button>
+    <button type="button" class="pill ghost" (click)="openApp.emit('cv')">Résumé</button>
+  }
+  @case ('ask') {
+    <div class="chat" role="log">
+      @for (line of chat(); track $index) {
+        <p [class.mine]="line.mine">{{ line.text }}</p>
+      }
+    </div>
+    <div class="chips">
+      @for (question of questions; track question) {
+        <button type="button" (click)="ask(question)">{{ question }}</button>
+      }
+    </div>
+    <input
+      #question
+      class="ask"
+      aria-label="Ask a question"
+      placeholder="Ask anything…"
+      (keydown.enter)="ask(question)"
+    />
+  }
+  @case ('git') {
+    <ol class="git">
+      @for (commit of history; track commit.message) {
+        <li [style.--c]="commit.colour">
+          <small>{{ commit.ref }}</small>
+          <b>{{ commit.message }}</b>
+        </li>
+      }
+    </ol>
+  }
+  @case ('work') {
+    <div class="files">
+      @for (file of files; track file.id) {
+        <button type="button" (click)="openApp.emit(file.id)">
+          <img [src]="'icons/' + file.id + '.svg'" alt="" width="62" height="62" />
+          {{ file.label }}
+        </button>
+      }
+    </div>
+  }
+  @case ('term') {
+    <div class="term">
+      <pre role="log">{{ output() }}</pre>
+      <label>
+        <span>~ %</span>
+        <input
+          #line
+          aria-label="Terminal input"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          (keydown.enter)="command(line)"
+        />
+      </label>
+    </div>
+  }
+  @case ('skills') {
+    @for (skill of skills; track skill.name) {
+      <p>
+        <b>{{ skill.name }}</b>
+        @if (skill.detail) {
+          <br /><span class="muted">{{ skill.detail }}</span>
+        }
+      </p>
+    }
+  }
+  @case ('cv') {
+    <div class="paper">
+      <h3 class="big">{{ profile.name }}</h3>
+      <p>{{ profile.headline }}<br />{{ profile.location }} · {{ profile.email }}</p>
+      <p><a [href]="profile.cvFile" download>Download the PDF</a></p>
+      @for (paragraph of profile.about; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+      <h4>Experience and education</h4>
+      @for (job of entries; track job.period) {
+        <p>
+          <small>{{ job.period }}</small><br /><b>{{ job.role }} · {{ job.company }}</b
+          ><br /><small>{{ job.summary }}</small>
+        </p>
+        @if (job.points.length) {
+          <ul>
+            @for (point of job.points; track point.text) {
+              <li>
+                <small>
+                  @if (point.project) {
+                    <b>{{ point.project }}:</b>
+                  }
+                  {{ point.text }}</small
+                >
+              </li>
+            }
+          </ul>
+        }
+      }
+      <h4>Skills</h4>
+      @for (skill of skills; track skill.name) {
+        <p>
+          <b>{{ skill.name }}</b> {{ skill.detail }}
+        </p>
+      }
+      <h4>Languages</h4>
+      <p>{{ profile.languages.join(' · ') }}</p>
+    </div>
+  }
+  @case ('mail') {
+    <p class="muted">To: Alex</p>
+    <h3>Let’s talk.</h3>
+    <p>
+      Email: <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    </p>
+    <p>LinkedIn: <a [href]="profile.linkedin">linkedin.com/in/alex-papish</a></p>
+    <p>Code: <a [href]="profile.github">github.com/Alex-Fix</a></p>
+  }
+  @case ('settings') {
+    <h3>Wallpaper</h3>
+    @for (colours of wallpapers; track $index) {
+      <button
+        type="button"
+        class="swatch"
+        [attr.aria-label]="'Wallpaper ' + ($index + 1)"
+        [style.background]="
+          'linear-gradient(135deg,' + colours[1] + ',' + colours[2] + ',' + colours[3] + ')'
+        "
+        (click)="wallpaper.emit(colours)"
+      ></button>
+    }
+    <h3>Appearance</h3>
+    <button type="button" class="pill ghost" (click)="light.emit(false)">Dark</button>
+    <button type="button" class="pill ghost" (click)="light.emit(true)">Light</button>
+  }
+  @default {
+    @if (project(); as item) {
+      @if (item.image) {
+        <img class="screen" [src]="item.image" [alt]="'Screenshot of ' + item.name" />
+      }
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description }}</p>
+      <p class="muted">{{ item.tags.join(' · ') }}</p>
+      @for (link of item.links; track link.url) {
+        <a class="pill ghost" [href]="link.url">{{ link.label }}</a>
+      }
+    }
+  }
+}

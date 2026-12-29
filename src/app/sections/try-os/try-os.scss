@@ -1,0 +1,116 @@
+:host {
+  display: block;
+  --p: 1;
+}
+
+.stage {
+  position: relative;
+  padding: 4rem 1.25rem;
+  text-align: center;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.device {
+  height: 80svh;
+  max-width: 66rem;
+  margin: 2rem auto 0;
+  overflow: hidden;
+  border: 1px solid #6f5a22;
+  border-radius: 1rem;
+}
+
+.placeholder {
+  height: 100%;
+  background: var(--surface);
+}
+
+button {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  background: #000c;
+  color: var(--ink);
+  font:
+    600 0.875rem Inter,
+    sans-serif;
+  cursor: pointer;
+}
+
+/* Without JavaScript there is no desktop to show: the page above has it all. */
+@media (scripting: none) {
+  :host {
+    display: none;
+  }
+}
+
+/* Set from the first paint, so nothing below moves when the script starts. */
+@media (scripting: enabled) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  section {
+    height: 340svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .intro {
+    position: absolute;
+    inset: 9svh 0 auto;
+    z-index: 2;
+    padding: 0 1rem;
+    opacity: calc(2.1 - var(--p) * 3.2);
+  }
+
+  /* Always the shape of the screen, so nothing is cropped when it has opened. */
+  .device {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    border: calc((1 - var(--p)) * 14px) solid #101012;
+    border-radius: calc((1 - var(--p)) * 34px);
+    box-shadow:
+      0 0 0 1px #6f5a22,
+      0 60px 160px -30px color-mix(in srgb, var(--gold) 55%, transparent);
+    transform: translateY(calc((1 - var(--p)) * 17svh)) perspective(1400px)
+      rotateX(calc((1 - var(--p)) * 62deg)) scale(calc(0.57 + var(--p) * 0.43));
+  }
+
+  /*
+   * Once open, the desktop and the way out are fixed to the screen: focusing something inside a
+   * sticky box makes the browser scroll the page, which would close the desktop again.
+   */
+  .device.live {
+    position: fixed;
+    z-index: 1;
+    transform: none;
+  }
+
+  .stage:has(.device.live) .intro {
+    visibility: hidden;
+  }
+
+  .leave {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 3;
+  }
+}

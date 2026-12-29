@@ -123,3 +123,19 @@ ul.cards {
     scale: 0 1;
   }
 }
+
+/* Inside AlexOS the site's own bar steps aside: the desktop has the whole screen. */
+app-nav {
+  transition:
+    translate 0.3s,
+    visibility 0.3s;
+}
+
+body.in-os app-nav {
+  translate: 0 -100%;
+  visibility: hidden;
+}
+
+body.in-os::before {
+  display: none;
+}
