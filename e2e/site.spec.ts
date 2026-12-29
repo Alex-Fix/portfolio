@@ -152,3 +152,66 @@ test('does not pin the chip on a short screen', async ({ page }) => {
   await page.locator('.info').scrollIntoViewIfNeeded();
   await expect(page.locator('.info')).toBeInViewport();
 });
+
+test('opens AlexOS from the button and uses it', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto('/');
+  await page.locator('#alexos').scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Open AlexOS' }).click();
+  const os = page.locator('app-os');
+  await expect(os.locator('.top')).toBeVisible();
+
+  await os.getByRole('button', { name: 'Search', exact: true }).click();
+  await os.getByRole('combobox', { name: 'Search apps' }).fill('term');
+  await page.keyboard.press('Enter');
+  const input = os.getByRole('textbox', { name: 'Terminal input' });
+  await input.fill('projects');
+  await input.press('Enter');
+  await expect(os.locator('.term pre')).toContainText('cipheroom');
+
+  await page.keyboard.press('Escape');
+  await expect(os.getByRole('region', { name: 'alex: zsh' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Leave AlexOS ↓' }).click();
+  await expect(page.locator('body')).not.toHaveClass(/in-os/);
+  expect(errors).toEqual([]);
+});
+
+test('shows AlexOS framed, without the scroll effect, with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('#alexos .device').scrollIntoViewIfNeeded();
+
+  await expect(page.locator('app-os .top')).toBeVisible();
+  await expect(page.locator('#alexos .stage')).toHaveCSS('position', 'relative');
+});
+
+test('keeps the keyboard inside AlexOS as windows open and close', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('#alexos .device').scrollIntoViewIfNeeded();
+  const os = page.locator('app-os');
+  await expect(os.locator('.lock, .dock').first()).toBeAttached();
+  const locked = os.locator('.lock');
+  if (await locked.isVisible()) await locked.press('Enter');
+  await expect(locked).toHaveCount(0);
+
+  await os.focus();
+  await page.keyboard.press('Control+k');
+  await expect(os.getByRole('combobox', { name: 'Search apps' })).toBeFocused();
+  await page.keyboard.type('mail');
+  await page.keyboard.press('Enter');
+  await expect(os.locator('[data-app="mail"]')).toBeFocused();
+
+  await page.keyboard.press('Control+k');
+  await os.getByRole('button', { name: 'Close search' }).click();
+  await expect(os.locator('.spotlight')).toHaveCount(0);
+
+  await os.locator('[data-app="mail"]').focus();
+  await page.keyboard.press('Escape');
+  await expect(os.locator('[data-app="mail"]')).toHaveCount(0);
+  expect(await page.evaluate(() => !!document.activeElement?.closest('app-os'))).toBe(true);
+});

@@ -16,6 +16,7 @@ export class Nav {
   protected readonly name = profile.name;
   protected readonly links = [
     { id: 'work', label: 'Work' },
+    { id: 'alexos', label: 'AlexOS' },
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills' },

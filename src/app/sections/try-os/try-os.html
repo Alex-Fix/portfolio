@@ -1,0 +1,21 @@
+<section id="alexos" aria-labelledby="alexos-title">
+  <div class="stage">
+    <div class="intro">
+      <h2 id="alexos-title">Don’t just read it. <span class="gold">Use it.</span></h2>
+      <p class="dim">Everything above, as an operating system.</p>
+      @if (scrolls() && !live()) {
+        <button type="button" class="enter" (click)="enter()">Open AlexOS</button>
+      }
+    </div>
+    <div class="device" [class.live]="live()" [attr.inert]="scrolls() && !live() ? '' : null">
+      @defer (on viewport) {
+        <app-os [live]="live()" />
+      } @placeholder {
+        <div class="placeholder"></div>
+      }
+    </div>
+    @if (scrolls() && live()) {
+      <button type="button" class="leave" (click)="leave()">Leave AlexOS ↓</button>
+    }
+  </div>
+</section>

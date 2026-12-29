@@ -41,3 +41,10 @@ a:hover {
     flex-basis: 100%;
   }
 }
+
+/* AlexOS needs JavaScript, so its link goes without it. */
+@media (scripting: none) {
+  a[href='#alexos'] {
+    display: none;
+  }
+}

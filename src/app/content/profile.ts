@@ -7,6 +7,8 @@ export const profile = {
   tagline: 'From design to deployment.',
   location: 'Teesside, UK',
   languages: ['Ukrainian', 'English'],
+  homelab:
+    'A three-node Proxmox cluster on old laptops, managed with Terraform, Ansible and GitOps.',
   siteUrl: 'https://alexfix.dev/',
   email: 'oleksandr.papish02052001@gmail.com',
   linkedin: 'https://www.linkedin.com/in/alex-papish',

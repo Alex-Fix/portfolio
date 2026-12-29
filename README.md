@@ -22,6 +22,7 @@ After cloning: `scripts/install-git-hooks.sh`.
 | Path                | Holds                                                                 |
 | ------------------- | --------------------------------------------------------------------- |
 | `src/app/content/`  | The facts shown on the page                                           |
+| `src/app/os/`       | AlexOS, the desktop inside the page                                   |
 | `src/app/sections/` | Page sections                                                         |
 | `scripts/`          | Build steps: the CV PDF and `llms.txt` are generated from the content |
 | `public/`           | Fonts, images, crawler files and `_headers`                           |
