@@ -42,6 +42,7 @@ const tour: [AppId, string][] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     tabindex: '-1',
+    '[class.idle]': '!live()',
     '[class.light]': 'light()',
     '[class.compact]': 'compact()',
     '[style.--w0]': 'wall()[0]',
