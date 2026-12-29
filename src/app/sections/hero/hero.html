@@ -1,7 +1,16 @@
 <div class="hero" id="top">
-  <p class="name">{{ profile.fullName }}</p>
+  <div class="terminal">
+    @for (line of lines; track $index) {
+      <p [style.animation-delay.ms]="$index * 600">
+        @if (line.highlight) {
+          <span class="highlight">{{ line.highlight }}</span>
+        }
+        <span>{{ line.text }}</span>
+      </p>
+    }
+  </div>
   <h1>{{ profile.tagline }}</h1>
-  <p>{{ profile.headline }}</p>
+  <p class="headline">{{ profile.headline }}</p>
   <p class="dim">{{ profile.location }}</p>
   <p><a [href]="profile.cvFile" download>Download CV (PDF)</a></p>
 </div>

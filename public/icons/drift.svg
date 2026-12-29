@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="ti2i" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b2417"/><stop offset="1" stop-color="#0a0805"/></linearGradient>
+<linearGradient id="gi2i" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="52" y2="58"><stop stop-color="#fff6cf"/><stop offset=".45" stop-color="#f1cb6b"/><stop offset=".7" stop-color="#c9962f"/><stop offset="1" stop-color="#f6d77a"/></linearGradient>
+<linearGradient id="di2i" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="52" y2="58"><stop stop-color="#d9ac4b"/><stop offset="1" stop-color="#6f5012"/></linearGradient>
+<linearGradient id="ri2i" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d77a"/><stop offset=".5" stop-color="#6f5012"/><stop offset="1" stop-color="#c9962f"/></linearGradient></defs>
+<rect x=".8" y=".8" width="62.4" height="62.4" rx="15" fill="url(#ti2i)" stroke="url(#ri2i)" stroke-width="1.4"/>
+<path d="M2 16C2 8 8 2 16 2h32c8 0 14 6 14 14v6C44 28 20 28 2 34z" fill="#fff" opacity=".055"/>
+<g style="filter:drop-shadow(0 2px 1.5px #000a)"><rect x="9" y="13" width="46" height="31" rx="5" fill="#15110a" stroke="url(#gi2i)" stroke-width="3.5"/><path d="M27 22l15 7-15 7z" fill="url(#gi2i)"/><path d="M22 52h20" stroke="url(#di2i)" stroke-width="4.5" stroke-linecap="round"/><path d="M32 44v8" stroke="url(#di2i)" stroke-width="4.5"/></g></svg>

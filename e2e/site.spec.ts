@@ -106,3 +106,49 @@ test('offers the CV as a PDF', async ({ page, request }) => {
   expect(response.status()).toBe(200);
   expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
 });
+
+test('lights the chip while scrolling and explains a core on click', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('app-chip.scrolls')).toBeAttached();
+  await expect(page.locator('.core.lit')).toHaveCount(0);
+
+  await page.evaluate(() => {
+    const chip = document.querySelector('app-chip')!;
+    const end = chip.getBoundingClientRect().bottom + scrollY - innerHeight;
+    scrollTo({ top: end, behavior: 'instant' });
+  });
+  await expect(page.locator('.core.lit')).toHaveCount(9);
+  await page.getByRole('button', { name: 'DevOps' }).click();
+  await expect(page.locator('.info')).toHaveText('DevOps on every previous project.');
+});
+
+test('shows everything at once with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+
+  await expect(page.locator('.core.lit')).toHaveCount(9);
+  await expect(page.locator('app-chip.scrolls')).toHaveCount(0);
+  await expect(page.getByText('your data stays yours')).toBeVisible();
+});
+
+test('lists the core descriptions without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto('/');
+
+  await expect(page.getByText('Data access in .NET.')).toBeVisible();
+  await context.close();
+});
+
+test('does not pin the chip on a short screen', async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+
+  await expect(page.locator('.core.lit')).toHaveCount(9);
+  await expect(page.locator('#chip .stage')).toHaveCSS('position', 'static');
+  await page.getByRole('button', { name: 'DevOps' }).click();
+  await page.locator('.info').scrollIntoViewIfNeeded();
+  await expect(page.locator('.info')).toBeInViewport();
+});

@@ -5,7 +5,7 @@ Personal portfolio site of Alex Papish for `alexfix.dev`. Repo `Alex-Fix/portfol
 ## Stack and folders
 
 - Angular 22 (standalone, zoneless, OnPush, signals), prerendered to static files. No server code.
-- `src/app/content/`: the only source of facts. `sections/`: page sections. `os/`: AlexOS (lazy). `shared/`: icons, motion helpers.
+- `src/app/content/`: the only source of facts. `sections/`: page sections. `os/`: AlexOS (lazy). `shared/`: scroll and motion helpers.
 - `public/`: files copied to the site, including `_headers`. `e2e/`: Playwright. `scripts/`: build helpers.
 - Output: `dist/site/`. Hosting on Cloudflare is set up with Terraform in another repo; nothing for it belongs here.
 

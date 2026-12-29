@@ -4,11 +4,13 @@ export interface Project {
   tags: string[];
   links: { label: string; url: string }[];
   image?: string;
+  icon: string;
 }
 
 export const projects: Project[] = [
   {
     name: 'Morph',
+    icon: 'icons/morph.svg',
     description: '30+ file tools that run on your device. Nothing is uploaded.',
     tags: ['Angular', '.NET', 'Offline', '9 languages'],
     links: [
@@ -19,6 +21,7 @@ export const projects: Project[] = [
   },
   {
     name: 'drift',
+    icon: 'icons/drift.svg',
     description: 'Send the video in your browser to your TV.',
     tags: ['AirPlay', 'Chromecast', 'Android TV'],
     links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/drift' }],
@@ -26,12 +29,14 @@ export const projects: Project[] = [
   },
   {
     name: 'Cipheroom',
+    icon: 'icons/cipher.svg',
     description: 'Video calls your own server can’t watch. In early development.',
     tags: ['End-to-end encrypted', 'Self-hosted', 'AGPL-3.0'],
     links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/cipheroom' }],
   },
   {
     name: 'linq-to-rest',
+    icon: 'icons/linq.svg',
     description: 'Write LINQ on the client, run it on EF Core on the server.',
     tags: ['C#', 'EF Core', 'MIT'],
     links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/linq-to-rest' }],

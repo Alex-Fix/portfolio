@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  --p: 1;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 4rem 1.25rem;
+  text-align: center;
+}
+
+/* Set from the first paint, so nothing below moves when the script starts. */
+@media (scripting: enabled) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  section {
+    height: 250svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: 3rem 1rem;
+    overflow: hidden;
+  }
+}
+
+/* Without JavaScript the descriptions are listed instead of opening on a click. */
+.all {
+  display: none;
+}
+
+@media (scripting: none) {
+  .all {
+    display: block;
+    max-width: 30rem;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  .info {
+    display: none;
+  }
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+p {
+  margin: 0;
+}
+
+.die {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: max(16rem, min(26rem, 82vw, 100svh - 22rem));
+  aspect-ratio: 1;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border-radius: 2.75rem;
+  background: linear-gradient(145deg, #2c2a24, #0a0906);
+  box-shadow:
+    0 0 0 1px #6f5a22,
+    0 0 calc(var(--p) * 8.75rem) color-mix(in srgb, var(--gold) 55%, transparent);
+  transform: perspective(1200px) rotateX(calc((1 - var(--p)) * 34deg))
+    scale(calc(0.82 + var(--p) * 0.18));
+}
+
+.core {
+  min-width: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #1c1b17;
+  color: #8a826b;
+  font:
+    600 0.8125rem Inter,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    background-color 0.4s,
+    color 0.4s,
+    box-shadow 0.4s;
+}
+
+.core.lit {
+  background: linear-gradient(140deg, var(--gold-light), var(--gold) 55%, #b98a2c);
+  color: #140f02;
+  box-shadow: 0 0 1.6rem color-mix(in srgb, var(--gold) 70%, transparent);
+}
+
+.core.mid {
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+
+.core.mid.lit {
+  background: #0d0b05;
+  color: var(--gold-light);
+}
+
+.info {
+  min-height: 3rem;
+  max-width: 28rem;
+  margin-top: 1rem;
+}
