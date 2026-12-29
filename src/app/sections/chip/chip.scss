@@ -13,16 +13,38 @@
   text-align: center;
 }
 
-:host(.scrolls) section {
-  height: 250svh;
+/* Set from the first paint, so nothing below moves when the script starts. */
+@media (scripting: enabled) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  section {
+    height: 250svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: 3rem 1rem;
+    overflow: hidden;
+  }
 }
 
-:host(.scrolls) .stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  padding-block: 3rem 1rem;
-  overflow: hidden;
+/* Without JavaScript the descriptions are listed instead of opening on a click. */
+.all {
+  display: none;
+}
+
+@media (scripting: none) {
+  .all {
+    display: block;
+    max-width: 30rem;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  .info {
+    display: none;
+  }
 }
 
 h2 {

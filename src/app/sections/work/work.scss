@@ -26,11 +26,11 @@ h3 {
   .stack > li {
     position: sticky;
     top: calc(6rem + var(--n) * 1.1rem);
-    min-height: min(30rem, 62svh);
+    min-height: min(38rem, calc(100svh - 11rem));
   }
 
   /* A card with keyboard focus is never hidden under the next one. */
-  .stack > li:focus-within {
+  .stack > li:has(:focus-visible) {
     z-index: 1;
   }
 }

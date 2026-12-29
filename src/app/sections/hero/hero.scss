@@ -50,6 +50,11 @@ a {
   overflow-wrap: anywhere;
 }
 
+/* The cursor is decoration, so screen readers skip it. */
+.terminal p:last-child::after {
+  content: ' ▌' / '';
+}
+
 .highlight {
   color: var(--gold-light);
 }

@@ -16,5 +16,13 @@
       }
     </div>
     <p class="info dim" aria-live="polite">{{ picked() }}</p>
+    <ul class="all dim">
+      @for (core of cores; track core.name) {
+        <li>
+          <strong>{{ core.name }}:</strong>
+          {{ core.name === 'ALEX' ? 'Software engineer.' : core.info }}
+        </li>
+      }
+    </ul>
   </div>
 </section>
