@@ -5,7 +5,7 @@ test('passes the automatic accessibility checks', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.locator('#alexos .device').scrollIntoViewIfNeeded();
-  await expect(page.locator('app-os .top')).toBeVisible();
+  await expect(page.locator('app-os .lock')).toHaveCount(0);
   const { violations } = await new AxeBuilder({ page }).analyze();
 
   expect(
@@ -99,7 +99,7 @@ test('caches hashed files for a year and the page not at all', async ({ request 
 test('shows every section and fits the screen', async ({ page }) => {
   await page.goto('/');
 
-  for (const id of ['work', 'highlights', 'about', 'experience', 'skills', 'contact']) {
+  for (const id of ['work', 'highlights', 'experience', 'skills', 'contact']) {
     await expect(page.locator(`#${id} h2`), id).toBeVisible();
   }
   for (const image of await page.locator('img').all()) {
@@ -110,7 +110,7 @@ test('shows every section and fits the screen', async ({ page }) => {
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(0);
   const small = await page
-    .locator('nav a, summary, #contact a, .links a')
+    .locator('nav a, summary, #contact a, #experience a, .links a')
     .evaluateAll((all) => all.filter((el) => el.getBoundingClientRect().height < 44).length);
   expect(small).toBe(0);
 });
@@ -127,7 +127,7 @@ test('opens the rest of the About text with the keyboard', async ({ page }) => {
 
 test('offers the CV as a PDF', async ({ page, request }) => {
   await page.goto('/');
-  const href = await page.locator('#contact a[download]').getAttribute('href');
+  const href = await page.locator('#experience a[download]').getAttribute('href');
   const response = await request.get(`/${href}`);
 
   expect(response.status()).toBe(200);
@@ -190,7 +190,7 @@ test('opens AlexOS from the button and uses it', async ({ page }) => {
   await page.locator('#alexos').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Open AlexOS' }).click();
   const os = page.locator('app-os');
-  await expect(os.locator('.top')).toBeVisible();
+  await expect(os.locator('.lock')).toHaveCount(0);
 
   await os.getByRole('button', { name: 'Search', exact: true }).click();
   await os.getByRole('combobox', { name: 'Search apps' }).fill('term');
@@ -212,7 +212,7 @@ test('shows AlexOS framed, without the scroll effect, with reduced motion', asyn
   await page.goto('/');
   await page.locator('#alexos .device').scrollIntoViewIfNeeded();
 
-  await expect(page.locator('app-os .top')).toBeVisible();
+  await expect(page.locator('app-os .lock')).toHaveCount(0);
   await expect(page.locator('#alexos .stage')).toHaveCSS('position', 'relative');
 });
 

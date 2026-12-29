@@ -1,48 +1,101 @@
 .hero {
-  min-height: 85svh;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 0.75rem;
-  padding: 2rem 1.25rem;
+  min-height: max(36rem, calc(100svh - 3rem));
+  padding: 3.75rem 1.125rem 5rem;
+  overflow: hidden;
   text-align: center;
 }
 
+/* A slow gold light behind the terminal. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(
+      30% 30% at 30% 45%,
+      color-mix(in srgb, var(--gold-bright) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 30% at 70% 55%,
+      color-mix(in srgb, var(--gold-light) 22%, transparent),
+      transparent 70%
+    );
+  pointer-events: none;
+}
+
+.hero > :not(.cue) {
+  position: relative;
+}
+
 h1 {
-  margin: 0;
-  font-size: clamp(2.25rem, 6vw, 4.5rem);
-  line-height: 1.05;
+  margin: 1.875rem 0 0;
   padding-bottom: 0.15em; /* room for descenders inside the gradient */
-  letter-spacing: -0.03em;
+  font-size: clamp(2.125rem, 6vw, 4.75rem);
   text-wrap: balance;
-  background: linear-gradient(120deg, var(--gold-light), var(--gold));
-  background-clip: text;
-  color: transparent;
 }
 
 p {
   margin: 0;
-  text-wrap: balance;
 }
 
-a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1.25rem;
+.cue {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  width: 24px;
+  height: 38px;
+  margin-left: -12px;
+  border: 2px solid #6e6e73;
+  border-radius: 14px;
+}
+
+.cue::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 7px;
+  width: 4px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: aurora 14s ease-in-out infinite alternate;
+  }
+
+  .cue::after {
+    animation: cue 1.6s infinite;
+  }
+}
+
+@keyframes aurora {
+  to {
+    transform: rotate(18deg) scale(1.1);
+  }
+}
+
+@keyframes cue {
+  to {
+    transform: translateY(12px);
+    opacity: 0;
+  }
 }
 
 .terminal {
-  width: min(46rem, 100%);
-  margin-bottom: 1.5rem;
-  padding: 1.25rem 1.5rem;
+  width: min(47.5rem, 100%);
+  padding: 1.625rem 1.875rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 1.125rem;
-  font:
-    clamp(0.8125rem, 2.4vw, 1.25rem) / 2 ui-monospace,
-    monospace;
+  font: clamp(0.75rem, 2.4vw, 1.5rem) / 2 var(--head);
   text-align: left;
 }
 

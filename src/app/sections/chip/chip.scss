@@ -10,13 +10,14 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 4rem 1.25rem;
+  overflow: hidden;
   text-align: center;
 }
 
 /* Set from the first paint, so nothing below moves when the script starts. */
 @media (scripting: enabled) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
   section {
-    height: 250svh;
+    height: 300svh;
   }
 
   .stage {
@@ -48,14 +49,33 @@
 }
 
 h2 {
-  margin: 0;
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  margin: 0 -0.75rem;
+  font-size: clamp(1.75rem, 8.4vw, 5rem);
 }
 
-.gold {
-  color: var(--gold);
+.chipbox {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.traces {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1100px;
+  height: 560px;
+  margin: -263px 0 0 -550px;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+
+  path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - min(1, var(--p) * 1.8));
+  }
 }
 
 p {
@@ -63,13 +83,14 @@ p {
 }
 
 .die {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
-  width: max(16rem, min(26rem, 82vw, 100svh - 22rem));
+  width: max(16rem, min(27rem, 82vw, 100svh - 25rem));
   aspect-ratio: 1;
-  margin-top: 1rem;
-  padding: 1.25rem;
+  margin-top: 2.125rem;
+  padding: 1.375rem;
   border-radius: 2.75rem;
   background: linear-gradient(145deg, #2c2a24, #0a0906);
   box-shadow:
@@ -113,7 +134,8 @@ p {
 }
 
 .info {
-  min-height: 3rem;
+  min-height: 1.75rem;
+  font-size: 1.1875rem;
   max-width: 28rem;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }

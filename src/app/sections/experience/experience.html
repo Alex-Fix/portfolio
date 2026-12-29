@@ -1,11 +1,13 @@
 <section class="wrap" id="experience" aria-labelledby="experience-title">
   <h2 id="experience-title">Experience. <span class="dim">So far.</span></h2>
+  <app-about />
+  <a class="cv" [href]="profile.cvFile" download>Download CV (PDF)</a>
   <ol>
     @for (job of entries; track job.period) {
       <li>
         <p class="dim">{{ job.period }}</p>
         <div>
-          <h3>{{ job.role }}</h3>
+          <h3 class="head">{{ job.role }}</h3>
           <p>
             <strong>{{ job.company }}</strong>
           </p>

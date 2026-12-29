@@ -2,6 +2,10 @@
   border-color: var(--gold);
 }
 
+.cards li.core {
+  border-color: var(--gold);
+}
+
 .group {
   margin: 2rem 0 1rem;
   font-size: 0.875rem;
@@ -12,7 +16,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1rem;
 }
 

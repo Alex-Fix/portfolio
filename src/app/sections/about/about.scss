@@ -1,3 +1,7 @@
+.about {
+  margin-bottom: 1.5rem;
+}
+
 .who {
   display: flex;
   flex-wrap: wrap;
@@ -14,7 +18,7 @@ img {
   height: 7.5rem;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
 }
 
 .text {

@@ -72,8 +72,14 @@ export class Os {
   protected readonly selected = signal(0);
   protected readonly step = signal(-1);
   protected readonly time = signal('');
+  /** The clock widget's hands, in degrees: hours, minutes, seconds. */
+  protected readonly hands = signal([0, 0, 0]);
+  protected readonly welcome = signal(false);
   protected readonly tourText = computed(() =>
     this.step() < 0 ? '' : `${this.step() + 1}/${tour.length} · ${tour[this.step()][1]}`,
+  );
+  protected readonly opened = computed(
+    () => new Set(this.store.windows().map((window) => window.id)),
   );
   protected readonly lastStep = computed(() => this.step() === tour.length - 1);
   protected readonly hits = computed(() => {
@@ -129,12 +135,14 @@ export class Os {
         this.store.fit(this.desktop());
       });
       size.observe(this.host);
-      const tick = () =>
-        this.time.set(
-          new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
-        );
+      const tick = () => {
+        const now = new Date();
+        this.time.set(now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+        const [h, m, s] = [now.getHours(), now.getMinutes(), now.getSeconds()];
+        this.hands.set([(h % 12) * 30 + m / 2, m * 6, s * 6]);
+      };
       tick();
-      const clock = setInterval(tick, 10_000);
+      const clock = setInterval(tick, 1000);
       destroy.onDestroy(() => {
         size.disconnect();
         clearInterval(clock);
@@ -167,7 +175,11 @@ export class Os {
   protected unlock(): void {
     if (!this.locked()) return;
     this.locked.set(false);
-    if (!this.welcomed && this.host.clientWidth > 760) this.store.open('about', this.desktop());
+    if (!this.welcomed && this.host.clientWidth > 760) {
+      this.store.open('about', this.desktop());
+      setTimeout(() => this.welcome.set(true), 900);
+      setTimeout(() => this.welcome.set(false), 7000);
+    }
     this.welcomed = true;
   }
 

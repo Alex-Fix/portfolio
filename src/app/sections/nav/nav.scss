@@ -3,29 +3,32 @@
   top: 0;
   z-index: 10;
   display: block;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 74%, transparent);
+  backdrop-filter: blur(20px);
 }
 
 nav {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 0.25rem;
-  padding: 0 0.5rem;
+  align-items: center;
+  justify-content: safe center;
+  gap: 1.25rem;
+  height: 3rem;
+  padding: 0 0.875rem;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 a {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 0.6rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
   color: var(--ink);
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 a:hover {
@@ -34,12 +37,7 @@ a:hover {
 
 .home {
   font-weight: 700;
-}
-
-@media (max-width: 30rem) {
-  .home {
-    flex-basis: 100%;
-  }
+  font-size: 0.875rem;
 }
 
 /* AlexOS needs JavaScript, so its link goes without it. */

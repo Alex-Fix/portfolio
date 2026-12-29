@@ -29,7 +29,7 @@ export class Chip {
   /** Off on short screens and with reduced motion: every core is then lit. */
   protected readonly scrolls = signal(false);
   protected readonly progress = signal(1);
-  protected readonly picked = signal('Click any core.');
+  protected readonly picked = signal('');
   private readonly count = computed(() => Math.min(cores.length, Math.floor(this.progress() * 12)));
   protected readonly lit = computed(() => new Set(powerOrder.slice(0, this.count())));
   protected readonly status = computed(() => {
