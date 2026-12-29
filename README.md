@@ -43,3 +43,7 @@ The workflow runs every check, then publishes a GitHub Release with `portfolio-s
 ## Licences
 
 The Inter font is under the SIL Open Font License (`public/fonts/inter-LICENSE.txt`). The build ships the notices of the JavaScript dependencies as `3rdpartylicenses.txt`.
+
+## Rights
+
+© Alex Papish. All rights reserved: you are welcome to read the code; please do not reuse it, the texts, the CV or the photo. Third-party parts keep their own licences.
