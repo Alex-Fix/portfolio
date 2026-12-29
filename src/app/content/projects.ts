@@ -18,6 +18,10 @@ export const projects: Project[] = [
     tags: ['Angular', '.NET', 'Offline', '9 languages'],
     links: [
       { label: 'Open', url: 'https://morph.alexfix.dev' },
+      {
+        label: 'Chrome Web Store',
+        url: 'https://chromewebstore.google.com/detail/morph/mhjaaekinpgomcahnpajockmnbookajk',
+      },
       { label: 'Code', url: 'https://github.com/Alex-Fix/morph' },
     ],
     image: 'img/morph.webp',
