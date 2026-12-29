@@ -29,4 +29,9 @@ summary {
   cursor: pointer;
   color: var(--gold-light);
   text-decoration: underline;
+  gap: 0.4rem;
+}
+
+details[open] summary span {
+  rotate: 180deg;
 }

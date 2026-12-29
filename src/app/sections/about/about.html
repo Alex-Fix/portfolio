@@ -19,7 +19,7 @@
       <p>{{ paragraph }}</p>
     }
     <details>
-      <summary>Read more</summary>
+      <summary>Read more <span aria-hidden="true">▾</span></summary>
       @for (paragraph of more; track paragraph) {
         <p>{{ paragraph }}</p>
       }

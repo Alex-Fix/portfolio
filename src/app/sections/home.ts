@@ -11,8 +11,9 @@ import { Work } from './work/work';
 @Component({
   selector: 'app-home',
   imports: [About, Contact, Experience, Hero, Highlights, Nav, Skills, Work],
-  template: `<app-nav />
-    <main>
+  template: `<a class="skip" href="#content">Skip to content</a>
+    <app-nav />
+    <main id="content" tabindex="-1">
       <app-hero />
       <app-work />
       <app-highlights />

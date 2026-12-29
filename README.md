@@ -19,13 +19,14 @@ After cloning: `scripts/install-git-hooks.sh`.
 
 ## Layout
 
-| Path                | Holds                                       |
-| ------------------- | ------------------------------------------- |
-| `src/app/content/`  | The facts shown on the page                 |
-| `src/app/sections/` | Page sections                               |
-| `public/`           | Fonts, images, crawler files and `_headers` |
-| `e2e/`              | Browser tests                               |
-| `docs/design/`      | Design notes                                |
+| Path                | Holds                                                                 |
+| ------------------- | --------------------------------------------------------------------- |
+| `src/app/content/`  | The facts shown on the page                                           |
+| `src/app/sections/` | Page sections                                                         |
+| `scripts/`          | Build steps: the CV PDF and `llms.txt` are generated from the content |
+| `public/`           | Fonts, images, crawler files and `_headers`                           |
+| `e2e/`              | Browser tests                                                         |
+| `docs/design/`      | Design notes                                                          |
 
 ## Hosting
 

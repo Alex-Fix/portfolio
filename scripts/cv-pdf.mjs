@@ -13,9 +13,13 @@ const short = (url) => url.replace(/^https:\/\/(www\.)?/, '');
 const job = ({ period, role, company, summary, points }) => `
   <h3>${esc(role)} · ${esc(company)}<span>${esc(period)}</span></h3>
   <p>${esc(summary)}</p>
-  <ul>${points
-    .map((p) => `<li>${p.project ? `<b>${esc(p.project)}:</b> ` : ''}${esc(p.text)}</li>`)
-    .join('')}</ul>`;
+  ${
+    points.length
+      ? `<ul>${points
+          .map((p) => `<li>${p.project ? `<b>${esc(p.project)}:</b> ` : ''}${esc(p.text)}</li>`)
+          .join('')}</ul>`
+      : ''
+  }`;
 const skill = ({ name, detail }) =>
   `<p><b>${esc(name)}${detail ? ':' : ''}</b> ${esc(detail ?? '')}</p>`;
 
@@ -51,7 +55,7 @@ const html = `<!doctype html><html lang="en"><meta charset="utf-8">
 <h2>Profile</h2>${profile.about.map((p) => `<p>${esc(p)}</p>`).join('')}
 <h2>Experience</h2>${jobs.map(job).join('')}
 <h2>Own projects</h2>
-<ul>${projects.map((p) => `<li><b>${esc(p.name)}</b>: ${esc(p.description)}</li>`).join('')}</ul>
+<ul>${projects.map((p) => `<li><b>${link(p.links[0].url, p.name)}</b> (${esc(short(p.links[0].url))}): ${esc(p.description)}</li>`).join('')}</ul>
 <h2>Skills</h2>${skill(agentic)}<h4>Core</h4>${coreSkills.map(skill).join('')}
 <h4>Also</h4>${otherSkills.map(skill).join('')}
 <h2>Education</h2>${education.map(job).join('')}

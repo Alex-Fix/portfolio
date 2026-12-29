@@ -88,3 +88,17 @@ ul.cards {
 .card h3 {
   margin: 0;
 }
+
+/* Off screen until a keyboard user reaches it. */
+.skip {
+  position: absolute;
+  left: -100vw;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+}
+
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
