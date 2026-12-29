@@ -61,12 +61,14 @@
     </button>
   </div>
 
-  @if (welcome()) {
-    <div class="note glass" role="status">
-      <b>Alex</b><span class="now">now</span><br />Welcome. My CV is one click away. Or press ⌘K and
-      search anything.
-    </div>
-  }
+  <div role="status">
+    @if (welcome()) {
+      <div class="note glass">
+        <b>Alex</b><span class="now">now</span><br />Welcome. My CV is one click away. Or press ⌘K
+        and search anything.
+      </div>
+    }
+  </div>
 
   <div class="home">
     @for (app of homeApps; track app.id) {

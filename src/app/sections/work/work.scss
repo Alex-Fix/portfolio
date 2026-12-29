@@ -68,7 +68,7 @@ h3 {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 46svh;
+  max-height: clamp(8rem, 100svh - 28rem, 46svh);
   margin-top: 0.75rem;
   object-fit: cover;
   object-position: top;
