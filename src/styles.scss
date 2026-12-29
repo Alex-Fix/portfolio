@@ -1,0 +1,42 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #070604;
+  --surface: #12100a;
+  --line: #2f2918;
+  --ink: #f8f1e0;
+  --dim: #a3936a;
+  --gold: #d9a441;
+  --gold-light: #fff0b8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    1.0625rem/1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+
+a {
+  color: var(--gold-light);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}

@@ -1,0 +1,11 @@
+# Alex Papish
+
+> Software Engineer | Agentic Development · .NET · Angular · DevOps | Laboratory Automation
+
+Alex (Oleksandr) Papish is a software engineer based in Teesside, UK, currently building
+laboratory automation for the pharmaceutical industry. Core stack: .NET, Angular and DevOps.
+
+## Links
+
+- [Website](https://alexfix.dev/)
+- [GitHub](https://github.com/Alex-Fix)
