@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { About } from './about/about';
 import { Chip } from './chip/chip';
 import { Consent } from './consent/consent';
 import { Contact } from './contact/contact';
@@ -15,7 +14,6 @@ import { Work } from './work/work';
 @Component({
   selector: 'app-home',
   imports: [
-    About,
     Chip,
     Consent,
     Contact,
@@ -37,7 +35,6 @@ import { Work } from './work/work';
       <app-work />
       <app-try-os />
       <app-highlights />
-      <app-about />
       <app-experience />
       <app-skills />
     </main>

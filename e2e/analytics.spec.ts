@@ -58,7 +58,7 @@ test('requests nothing from Google until the visitor accepts', async ({ page }) 
   expect(asked).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-TEST']);
   expect(errors).toEqual([]);
 
-  await page.locator('#contact').getByRole('link', { name: 'Download CV (PDF)' }).click();
+  await page.locator('#experience').getByRole('link', { name: 'Download CV (PDF)' }).click();
   expect(await events(page)).toContain('cv_download');
 
   await page.reload();

@@ -8,7 +8,7 @@
     <h3 class="group">{{ group.title }}</h3>
     <ul class="cards">
       @for (skill of group.skills; track skill.name) {
-        <li class="card">
+        <li class="card" [class.core]="group.title === 'Core'">
           <h4>{{ skill.name }}</h4>
           @if (skill.detail) {
             <p class="dim">{{ skill.detail }}</p>

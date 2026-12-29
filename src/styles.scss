@@ -14,6 +14,8 @@
   --dim: #a3936a;
   --gold: #d9a441;
   --gold-light: #fff0b8;
+  --gold-bright: #f6d77a;
+  --head: ui-monospace, 'DejaVu Sans Mono', monospace;
 }
 
 *,
@@ -51,19 +53,33 @@ html {
   }
 }
 
+/* Headings are set in the terminal's face. */
+h1,
+h2,
+.wrap h3.head {
+  font-family: var(--head);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.gold {
+  background: linear-gradient(95deg, var(--gold-bright), var(--gold) 50%, var(--gold-light));
+  background-clip: text;
+  color: transparent;
+}
+
 /* Shared by the page sections. */
 .wrap {
   display: block;
-  max-width: 66rem;
+  max-width: 61.25rem;
   margin: 0 auto;
-  padding: 4rem 1.25rem;
+  padding: 7rem 1.5rem 0;
 }
 
 .wrap h2 {
-  margin: 0 0 2rem;
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  margin: 0 0 2.5rem;
+  font-size: clamp(2.5rem, 6vw, 5rem);
   text-wrap: balance;
 }
 
@@ -103,15 +119,15 @@ ul.cards {
   top: 0.5rem;
 }
 
-/* How far down the page the visitor is, where the browser can drive it from the scroll. */
+/* How far down the page the visitor is, under the bar, where the browser can drive it. */
 @supports (animation-timeline: scroll()) {
   body::before {
     content: '';
     position: fixed;
-    inset: 0 0 auto;
+    inset: 3rem 0 auto;
     z-index: 15;
     height: 2px;
-    background: var(--gold);
+    background: linear-gradient(90deg, var(--gold-bright), var(--gold), var(--gold-light));
     transform-origin: left;
     animation: page-progress linear;
     animation-timeline: scroll();

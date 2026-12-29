@@ -66,7 +66,8 @@ button {
   width: 100%;
   padding: 8% 1rem;
   color: #f8f1e0;
-  background: #000b;
+  background: #0006;
+  backdrop-filter: blur(14px);
   z-index: 200000;
 
   .time {
@@ -145,29 +146,96 @@ button {
 .widgets {
   position: absolute;
   top: 3rem;
-  right: 1rem;
+  right: 1.125rem;
   display: grid;
-  grid-template-columns: repeat(2, 10rem);
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, 10.25rem);
+  gap: 0.875rem;
 
-  button {
-    min-height: 8rem;
+  > * {
     padding: 1rem;
     text-align: left;
   }
 
+  button,
+  .clock {
+    min-height: 9.375rem;
+  }
+
+  .wide {
+    grid-column: span 2;
+    min-height: 0;
+  }
+
   small {
     display: block;
-    font-size: 0.65rem;
+    font-size: 0.625rem;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    opacity: 0.7;
+    opacity: 0.65;
   }
 
   strong {
     display: block;
     font-size: 2.5rem;
-    line-height: 1.1;
+    line-height: 1.15;
+  }
+
+  .more {
+    opacity: 0.7;
+  }
+
+  svg {
+    display: block;
+    width: 6.25rem;
+    height: 6.25rem;
+    margin: 0.5rem auto 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+  }
+
+  circle {
+    opacity: 0.3;
+    stroke-width: 2;
+  }
+
+  .second {
+    stroke: var(--os-accent);
+    stroke-width: 1.5;
+  }
+
+  .meter {
+    display: block;
+    height: 8px;
+    margin: 0.75rem 0 0.5rem;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #fff0b8, #f6d77a, #d9a441, #8a6414);
+  }
+}
+
+.note {
+  position: absolute;
+  top: 3rem;
+  right: 23.5rem;
+  z-index: 100003;
+  width: 18rem;
+  padding: 0.75rem 1rem;
+
+  .now {
+    float: right;
+    opacity: 0.6;
+  }
+}
+
+/* The widgets need room beside the windows. */
+@media (max-width: 68rem) {
+  .widgets {
+    display: none;
+  }
+
+  .note {
+    right: 1rem;
   }
 }
 
@@ -190,9 +258,22 @@ button {
   scrollbar-width: none;
 
   button {
+    position: relative;
     display: flex;
     flex: none;
     padding: 0;
+  }
+
+  button.open::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -5px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--os-accent);
+    translate: 0 -50%;
   }
 
   img {
@@ -285,6 +366,7 @@ button {
 :host(.compact) {
   .dock,
   .widgets,
+  .note,
   .top > button:not(.end) {
     display: none;
   }
@@ -307,10 +389,6 @@ button {
       padding: 0;
     }
   }
-}
-
-.desktop.locked {
-  visibility: hidden;
 }
 
 /* Gold is too faint on white for a focus ring. */

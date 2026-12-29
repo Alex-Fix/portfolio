@@ -15,11 +15,11 @@ import { profile } from '../../content/profile';
 export class Nav {
   protected readonly name = profile.name;
   protected readonly links = [
+    { id: 'chip', label: 'Chip' },
     { id: 'work', label: 'Work' },
-    { id: 'alexos', label: 'AlexOS' },
-    { id: 'about', label: 'About' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'skills', label: 'Skills' },
+    { id: 'alexos', label: 'Try AlexOS' },
+    { id: 'highlights', label: 'Highlights' },
+    { id: 'experience', label: 'CV' },
     { id: 'contact', label: 'Contact' },
   ];
 }

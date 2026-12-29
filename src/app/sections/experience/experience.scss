@@ -1,36 +1,114 @@
+.cv {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
 ol {
-  margin: 0;
-  padding: 0;
+  position: relative;
+  margin: 2.25rem 0 0;
+  padding: 0 0 0 2.125rem;
   list-style: none;
 }
 
+/* The line the roles hang on: dim, then gold as far as the visitor has read. */
+ol::before,
+ol::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+
+ol::after {
+  background: linear-gradient(var(--gold-bright), var(--gold));
+}
+
 ol > li {
+  position: relative;
   display: grid;
-  grid-template-columns: 11rem 1fr;
+  grid-template-columns: 12.5rem 1fr;
   gap: 0.5rem 2rem;
-  padding: 1.5rem 0;
+  padding: 1.875rem 0;
   border-top: 1px solid var(--line);
+}
+
+ol > li::after {
+  content: '';
+  position: absolute;
+  left: -2.5rem;
+  top: 2.375rem;
+  width: 14px;
+  height: 14px;
+  background: var(--bg);
+  border: 2px solid var(--gold-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 16px var(--gold);
 }
 
 ol > li > div {
   min-width: 0;
 }
 
+h3 {
+  margin: 0;
+  font-size: 1.875rem;
+}
+
+p {
+  margin-block: 0.25rem;
+}
+
 ul {
   padding-left: 1.25rem;
   color: var(--dim);
-}
-
-ul li + li {
-  margin-top: 0.5rem;
+  line-height: 1.7;
 }
 
 ul strong {
   color: var(--ink);
 }
 
-@media (max-width: 42rem) {
+@media (max-width: 47.5rem) {
   ol > li {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    ol::after {
+      transform-origin: top;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% exit 30%;
+    }
+
+    ol > li::after {
+      animation: lit linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 30%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes lit {
+  from {
+    border-color: #6e6e73;
+    box-shadow: none;
   }
 }

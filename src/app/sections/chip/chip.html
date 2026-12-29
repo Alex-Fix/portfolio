@@ -2,18 +2,28 @@
   <div class="stage">
     <h2 id="chip-title">What I’m <span class="gold">made of.</span></h2>
     <p class="dim">{{ status() }}</p>
-    <div class="die">
-      @for (core of cores; track core.name; let i = $index) {
-        <button
-          type="button"
-          class="core"
-          [class.mid]="i === 4"
-          [class.lit]="lit().has(i)"
-          (click)="picked.set(core.info)"
-        >
-          {{ core.name }}
-        </button>
-      }
+    <div class="chipbox">
+      <svg class="traces" viewBox="0 0 1100 560" aria-hidden="true">
+        <path pathLength="1" d="M335 190H250L200 140H0" />
+        <path pathLength="1" d="M335 280H0" />
+        <path pathLength="1" d="M335 370H240L190 430H20" />
+        <path pathLength="1" d="M765 190H850L900 140H1100" />
+        <path pathLength="1" d="M765 280H1100" />
+        <path pathLength="1" d="M765 370H860L910 430H1080" />
+      </svg>
+      <div class="die">
+        @for (core of cores; track core.name; let i = $index) {
+          <button
+            type="button"
+            class="core"
+            [class.mid]="i === 4"
+            [class.lit]="lit().has(i)"
+            (click)="picked.set(core.info)"
+          >
+            {{ core.name }}
+          </button>
+        }
+      </div>
     </div>
     <p class="info dim" aria-live="polite">{{ picked() }}</p>
     <ul class="all dim">
