@@ -28,7 +28,13 @@ export const projects: Project[] = [
     description: 'Send the video in your browser to your TV.',
     card: 'Send the video in your browser to your TV. AirPlay, Chromecast, Android TV.',
     tags: ['AirPlay', 'Chromecast', 'Android TV'],
-    links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/drift' }],
+    links: [
+      {
+        label: 'Chrome Web Store',
+        url: 'https://chromewebstore.google.com/detail/drift/oggklijkemjdmchnglnfodcbicpjcmdn',
+      },
+      { label: 'Code', url: 'https://github.com/Alex-Fix/drift' },
+    ],
     image: 'img/drift.webp',
   },
   {
@@ -38,6 +44,7 @@ export const projects: Project[] = [
     card: 'Video calls your own server can’t watch. End-to-end encrypted. In early development.',
     tags: ['End-to-end encrypted', 'Self-hosted', 'AGPL-3.0'],
     links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/cipheroom' }],
+    image: 'img/cipheroom.webp',
   },
   {
     name: 'linq-to-rest',
@@ -45,6 +52,7 @@ export const projects: Project[] = [
     description: 'Write LINQ on the client, run it on EF Core on the server.',
     tags: ['C#', 'EF Core', 'MIT'],
     links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/linq-to-rest' }],
+    image: 'img/linq.webp',
   },
 ];
 

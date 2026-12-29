@@ -169,3 +169,23 @@ html:has(app-consent .consent) {
 body.in-os app-consent {
   display: none;
 }
+
+/* Tiles lit from above, and from wherever the pointer is. */
+.card.glow {
+  background:
+    radial-gradient(
+      360px circle at var(--x, 50%) var(--y, -30%),
+      color-mix(in srgb, var(--gold) 26%, transparent),
+      transparent 60%
+    ),
+    var(--surface);
+}
+
+/* Buttons get a quiet gold halo under the pointer; nothing moves. */
+.halo {
+  transition: box-shadow 0.25s;
+}
+
+.halo:hover {
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--gold) 60%, transparent);
+}

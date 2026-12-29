@@ -1,7 +1,7 @@
 <section class="wrap" id="experience" aria-labelledby="experience-title">
   <h2 id="experience-title">Experience. <span class="dim">So far.</span></h2>
   <app-about />
-  <a class="cv" [href]="profile.cvFile" download>Download CV (PDF)</a>
+  <a class="cv halo" [href]="profile.cvFile" download>Download CV (PDF)</a>
   <ol>
     @for (job of entries; track job.period) {
       <li>

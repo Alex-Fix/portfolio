@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { agentic, coreSkills, otherSkills } from '../../content/skills';
+import { Glow } from '../../shared/glow';
 
 @Component({
   selector: 'app-skills',
+  imports: [Glow],
   templateUrl: './skills.html',
   styleUrl: './skills.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

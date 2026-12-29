@@ -27,3 +27,21 @@ h4 {
 .card p {
   margin-bottom: 0;
 }
+
+/* Cards rise into place as they come into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .card {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 1.5rem;
+    scale: 0.97;
+  }
+}
