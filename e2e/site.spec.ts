@@ -106,3 +106,28 @@ test('offers the CV as a PDF', async ({ page, request }) => {
   expect(response.status()).toBe(200);
   expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
 });
+
+test('lights the chip while scrolling and explains a core on click', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('app-chip.scrolls')).toBeAttached();
+  await expect(page.locator('.core.lit')).toHaveCount(0);
+
+  await page.evaluate(() => {
+    const chip = document.querySelector('app-chip')!;
+    const end = chip.getBoundingClientRect().bottom + scrollY - innerHeight;
+    scrollTo({ top: end, behavior: 'instant' });
+  });
+  await expect(page.locator('.core.lit')).toHaveCount(9);
+  await page.getByRole('button', { name: 'DevOps' }).click();
+  await expect(page.getByText('DevOps on every previous project.')).toBeVisible();
+});
+
+test('shows everything at once with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+
+  await expect(page.locator('.core.lit')).toHaveCount(9);
+  await expect(page.locator('app-chip.scrolls')).toHaveCount(0);
+  await expect(page.getByText('your data stays yours')).toBeVisible();
+});

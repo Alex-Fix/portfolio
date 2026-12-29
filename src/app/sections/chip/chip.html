@@ -1,0 +1,20 @@
+<section id="chip" aria-labelledby="chip-title">
+  <div class="stage">
+    <h2 id="chip-title">What I’m <span class="gold">made of.</span></h2>
+    <p class="dim">{{ status() }}</p>
+    <div class="die">
+      @for (core of cores; track core.name; let i = $index) {
+        <button
+          type="button"
+          class="core"
+          [class.mid]="i === 4"
+          [class.lit]="lit().has(i)"
+          (click)="picked.set(core.info)"
+        >
+          {{ core.name }}
+        </button>
+      }
+    </div>
+    <p class="info dim" aria-live="polite">{{ picked() }}</p>
+  </div>
+</section>

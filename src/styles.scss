@@ -102,3 +102,24 @@ ul.cards {
   left: 0.5rem;
   top: 0.5rem;
 }
+
+/* How far down the page the visitor is, where the browser can drive it from the scroll. */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 15;
+    height: 2px;
+    background: var(--gold);
+    transform-origin: left;
+    animation: page-progress linear;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes page-progress {
+  from {
+    scale: 0 1;
+  }
+}

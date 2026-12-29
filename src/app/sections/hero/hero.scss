@@ -11,8 +11,9 @@
 
 h1 {
   margin: 0;
-  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
   line-height: 1.05;
+  padding-bottom: 0.15em; /* room for descenders inside the gradient */
   letter-spacing: -0.03em;
   text-wrap: balance;
   background: linear-gradient(120deg, var(--gold-light), var(--gold));
@@ -25,13 +26,47 @@ p {
   text-wrap: balance;
 }
 
-.name {
-  font-weight: 600;
-}
-
 a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 1.25rem;
+}
+
+.terminal {
+  width: min(46rem, 100%);
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.125rem;
+  font:
+    clamp(0.8125rem, 2.4vw, 1.25rem) / 2 ui-monospace,
+    monospace;
+  text-align: left;
+}
+
+.terminal p {
+  overflow-wrap: anywhere;
+}
+
+.highlight {
+  color: var(--gold-light);
+}
+
+/* Typing is decoration: the lines are in the page and show at once without motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .terminal p {
+    animation: type 0.8s steps(30) backwards;
+  }
+}
+
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
