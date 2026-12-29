@@ -1,0 +1,51 @@
+export interface Project {
+  name: string;
+  description: string;
+  tags: string[];
+  links: { label: string; url: string }[];
+  image?: string;
+}
+
+export const projects: Project[] = [
+  {
+    name: 'Morph',
+    description: '30+ file tools that run on your device. Nothing is uploaded.',
+    tags: ['Angular', '.NET', 'Offline', '9 languages'],
+    links: [
+      { label: 'Open', url: 'https://morph.alexfix.dev' },
+      { label: 'Code', url: 'https://github.com/Alex-Fix/morph' },
+    ],
+    image: 'img/morph.png',
+  },
+  {
+    name: 'drift',
+    description: 'Send the video in your browser to your TV.',
+    tags: ['AirPlay', 'Chromecast', 'Android TV'],
+    links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/drift' }],
+    image: 'img/drift.png',
+  },
+  {
+    name: 'Cipheroom',
+    description: 'Video calls your own server can’t watch. In early development.',
+    tags: ['End-to-end encrypted', 'Self-hosted', 'AGPL-3.0'],
+    links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/cipheroom' }],
+  },
+  {
+    name: 'linq-to-rest',
+    description: 'Write LINQ on the client, run it on EF Core on the server.',
+    tags: ['C#', 'EF Core', 'MIT'],
+    links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/linq-to-rest' }],
+  },
+];
+
+export const highlights = [
+  {
+    figure: '250',
+    title: 'Live race timing.',
+    text: 'About 250 athletes in one race, detected over Bluetooth.',
+  },
+  { figure: '6+', title: 'Experience.', text: 'Years of building commercial software.' },
+  { figure: '1→6', title: 'Solo to team.', text: 'From one person to six.' },
+  { figure: '100k', title: 'Big catalogues.', text: 'Products handled by one shop.' },
+  { figure: '2', title: 'In the store.', text: 'Two Chrome extensions.' },
+];

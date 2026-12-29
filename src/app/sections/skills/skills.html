@@ -1,0 +1,20 @@
+<section class="wrap" id="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title">Skills.</h2>
+  <div class="card lead">
+    <h3>{{ agentic.name }}</h3>
+    <p class="dim">{{ agentic.detail }}</p>
+  </div>
+  @for (group of groups; track group.title) {
+    <h3 class="group">{{ group.title }}</h3>
+    <ul class="cards">
+      @for (skill of group.skills; track skill.name) {
+        <li class="card">
+          <h4>{{ skill.name }}</h4>
+          @if (skill.detail) {
+            <p class="dim">{{ skill.detail }}</p>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

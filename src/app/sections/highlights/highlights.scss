@@ -1,0 +1,32 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.cards li {
+  grid-column: span 2;
+}
+
+.cards li:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+@media (max-width: 40rem) {
+  .cards li:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.figure {
+  margin-top: auto;
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gold);
+}

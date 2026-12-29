@@ -1,0 +1,29 @@
+<section class="wrap" id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title">Experience. <span class="dim">So far.</span></h2>
+  <ol>
+    @for (job of entries; track job.period) {
+      <li>
+        <p class="dim">{{ job.period }}</p>
+        <div>
+          <h3>{{ job.role }}</h3>
+          <p>
+            <strong>{{ job.company }}</strong>
+          </p>
+          <p class="dim">{{ job.summary }}</p>
+          @if (job.points.length) {
+            <ul>
+              @for (point of job.points; track point.text) {
+                <li>
+                  @if (point.project) {
+                    <strong>{{ point.project }}:</strong>
+                  }
+                  {{ point.text }}
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </li>
+    }
+  </ol>
+</section>

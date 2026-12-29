@@ -1,0 +1,25 @@
+.lead {
+  border-color: var(--gold);
+}
+
+.group {
+  margin: 2rem 0 1rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+h4 {
+  margin: 0;
+}
+
+.card p {
+  margin-bottom: 0;
+}

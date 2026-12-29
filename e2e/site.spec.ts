@@ -67,3 +67,41 @@ test('caches hashed files for a year and the page not at all', async ({ request 
   const response = await request.get(`/${script}`);
   expect(response.headers()['cache-control']).toContain('immutable');
 });
+
+test('shows every section and fits the screen', async ({ page }) => {
+  await page.goto('/');
+
+  for (const id of ['work', 'highlights', 'about', 'experience', 'skills', 'contact']) {
+    await expect(page.locator(`#${id} h2`), id).toBeVisible();
+  }
+  for (const image of await page.locator('img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).not.toBe(0);
+  }
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(0);
+  const small = await page
+    .locator('nav a, summary, #contact a, .links a')
+    .evaluateAll((all) => all.filter((el) => el.getBoundingClientRect().height < 44).length);
+  expect(small).toBe(0);
+});
+
+test('opens the rest of the About text with the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const rest = page.getByText('My core stack is .NET, Angular and DevOps.');
+
+  await expect(rest).toBeHidden();
+  await page.locator('#about summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(rest).toBeVisible();
+});
+
+test('offers the CV as a PDF', async ({ page, request }) => {
+  await page.goto('/');
+  const href = await page.locator('#contact a[download]').getAttribute('href');
+  const response = await request.get(`/${href}`);
+
+  expect(response.status()).toBe(200);
+  expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+});

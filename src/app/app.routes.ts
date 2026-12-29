@@ -1,4 +1,4 @@
 import { Routes } from '@angular/router';
-import { Hero } from './sections/hero/hero';
+import { Home } from './sections/home';
 
-export const routes: Routes = [{ path: '', component: Hero }];
+export const routes: Routes = [{ path: '', component: Home }];

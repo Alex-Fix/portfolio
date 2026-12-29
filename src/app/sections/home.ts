@@ -1,0 +1,26 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { About } from './about/about';
+import { Contact } from './contact/contact';
+import { Experience } from './experience/experience';
+import { Hero } from './hero/hero';
+import { Highlights } from './highlights/highlights';
+import { Nav } from './nav/nav';
+import { Skills } from './skills/skills';
+import { Work } from './work/work';
+
+@Component({
+  selector: 'app-home',
+  imports: [About, Contact, Experience, Hero, Highlights, Nav, Skills, Work],
+  template: `<app-nav />
+    <main>
+      <app-hero />
+      <app-work />
+      <app-highlights />
+      <app-about />
+      <app-experience />
+      <app-skills />
+    </main>
+    <app-contact />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Home {}
