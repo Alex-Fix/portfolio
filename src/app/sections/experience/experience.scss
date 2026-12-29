@@ -1,0 +1,36 @@
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ol > li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+ol > li > div {
+  min-width: 0;
+}
+
+ul {
+  padding-left: 1.25rem;
+  color: var(--dim);
+}
+
+ul li + li {
+  margin-top: 0.5rem;
+}
+
+ul strong {
+  color: var(--ink);
+}
+
+@media (max-width: 42rem) {
+  ol > li {
+    grid-template-columns: 1fr;
+  }
+}

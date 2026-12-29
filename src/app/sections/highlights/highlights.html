@@ -1,0 +1,12 @@
+<section class="wrap" id="highlights" aria-labelledby="highlights-title">
+  <h2 id="highlights-title">Get the highlights.</h2>
+  <ul class="cards">
+    @for (item of highlights; track item.title) {
+      <li class="card">
+        <h3>{{ item.title }}</h3>
+        <p class="dim">{{ item.text }}</p>
+        <p class="figure">{{ item.figure }}</p>
+      </li>
+    }
+  </ul>
+</section>

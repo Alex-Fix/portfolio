@@ -1,0 +1,30 @@
+footer {
+  text-align: center;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.email {
+  overflow-wrap: anywhere;
+}

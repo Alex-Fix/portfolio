@@ -1,0 +1,28 @@
+<section class="wrap" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About.</h2>
+  <div class="who">
+    <img
+      src="img/alex-papish.jpg"
+      [alt]="profile.fullName"
+      width="640"
+      height="640"
+      loading="lazy"
+    />
+    <p>
+      <strong>{{ profile.fullName }}</strong><br />{{ profile.headline }}<br />{{ profile.location
+      }}<br />
+      <span class="dim">{{ profile.languages.join(' · ') }}</span>
+    </p>
+  </div>
+  <div class="text">
+    @for (paragraph of lead; track paragraph) {
+      <p>{{ paragraph }}</p>
+    }
+    <details>
+      <summary>Read more <span aria-hidden="true">▾</span></summary>
+      @for (paragraph of more; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+    </details>
+  </div>
+</section>

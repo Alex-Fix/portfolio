@@ -1,5 +1,5 @@
-main {
-  min-height: 100svh;
+.hero {
+  min-height: 85svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -27,10 +27,6 @@ p {
 
 .name {
   font-weight: 600;
-}
-
-.dim {
-  color: var(--dim);
 }
 
 a {

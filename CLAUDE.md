@@ -22,7 +22,7 @@ Personal portfolio site of Alex Papish for `alexfix.dev`. Repo `Alex-Fix/portfol
 - Only facts the owner gave. Never invent achievements or numbers.
 - Never name the pharmaceutical client; say the industry only.
 - No language levels, no phone number, no street address.
-- No counts of systems or services for the current job.
+- No totals of systems or services for the current job.
 - `content/`, `index.html` metadata and structured data, `llms.txt` and the CV must agree.
 
 ## Product rules
@@ -45,7 +45,7 @@ Personal portfolio site of Alex Papish for `alexfix.dev`. Repo `Alex-Fix/portfol
 
 ## Dev server
 
-- `npm start -- --host 0.0.0.0 --port 4360`. Never use 4200 (Morph's dev site). Browser tests use 4350.
+- `npm start -- --host 0.0.0.0 --port 4360`. The CV PDF and `llms.txt` exist only in a build (`node scripts/serve.mjs` after `npm run build`). Never use 4200 (Morph's dev site). Browser tests use 4350.
 
 ## Agents and gates
 
