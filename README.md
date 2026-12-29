@@ -36,7 +36,7 @@ After cloning: `scripts/install-git-hooks.sh`.
 ## Releases
 
 1. Raise `version` in `package.json` in a pull request and merge it.
-2. Tag the merged commit on `main` and push the tag: `git tag v0.1.0 && git push origin v0.1.0`.
+2. Tag the merged commit on `main` and push the tag: `git fetch origin && git tag v0.1.0 origin/main && git push origin v0.1.0` (agents run it from a ticket worktree; the git guard refuses it in the main checkout).
 
 The workflow runs every check, then publishes a GitHub Release with `portfolio-site.zip` (the contents of `dist/site`, to be served as the site root) and its SHA-256. While the repository is private, downloading it needs a token.
 
