@@ -17,7 +17,11 @@ test('loads under the real security headers without errors or third parties', as
   await page.waitForLoadState('networkidle');
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('From design to deployment.');
-  expect(await page.evaluate(() => document.fonts.check('16px Inter'))).toBe(true);
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].map((face) => `${face.family} ${face.status}`);
+  });
+  expect(fonts).toContain('Inter loaded');
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
   ).toBeLessThanOrEqual(0);
@@ -47,4 +51,19 @@ test('serves the files for crawlers and AI tools', async ({ request }) => {
   }
   expect((await request.get('/og-image.png')).status()).toBe(200);
   expect((await request.get('/favicon.svg')).status()).toBe(200);
+});
+
+test('answers unknown addresses with a 404 page', async ({ request }) => {
+  const response = await request.get('/nothing-here');
+
+  expect(response.status()).toBe(404);
+  expect(await response.text()).toContain('Page not found');
+});
+
+test('caches hashed files for a year and the page not at all', async ({ request }) => {
+  const page = await request.get('/');
+  expect(page.headers()['cache-control']).toBeUndefined();
+  const script = /src="(main-[^"]+\.js)"/.exec(await page.text())?.[1];
+  const response = await request.get(`/${script}`);
+  expect(response.headers()['cache-control']).toContain('immutable');
 });

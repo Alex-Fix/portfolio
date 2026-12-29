@@ -16,15 +16,25 @@ const types = {
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
 };
-const headers = Object.fromEntries(
-  readFileSync(join(root, '_headers'), 'utf8')
-    .split('\n')
-    .filter((line) => line.startsWith('  '))
-    .map((line) => {
-      const colon = line.indexOf(':');
-      return [line.slice(0, colon).trim(), line.slice(colon + 1).trim()];
-    }),
-);
+// Rules as Cloudflare reads them: a path line (with at most one `*`), then its indented headers.
+const rules = [];
+for (const line of readFileSync(join(root, '_headers'), 'utf8').split('\n')) {
+  if (!line.trim() || line.startsWith('#')) continue;
+  if (!line.startsWith(' ')) {
+    const [start, end] = line.trim().split('*');
+    rules.push({ start, end, headers: {} });
+    continue;
+  }
+  const colon = line.indexOf(':');
+  rules.at(-1).headers[line.slice(0, colon).trim()] = line.slice(colon + 1).trim();
+}
+
+function headersFor(path) {
+  const matching = rules.filter(({ start, end }) =>
+    end === undefined ? path === start : path.startsWith(start) && path.endsWith(end),
+  );
+  return Object.assign({}, ...matching.map((rule) => rule.headers));
+}
 
 createServer(async (request, response) => {
   const path = new URL(request.url, 'http://localhost').pathname;
@@ -36,11 +46,12 @@ createServer(async (request, response) => {
   try {
     const body = await readFile(file);
     response.writeHead(200, {
-      ...headers,
+      ...headersFor(path),
       'Content-Type': types[extname(file)] ?? 'application/octet-stream',
     });
     response.end(body);
   } catch {
-    response.writeHead(404, headers).end('Not found');
+    response.writeHead(404, { ...headersFor(path), 'Content-Type': types['.html'] });
+    response.end(await readFile(join(root, '404.html')));
   }
 }).listen(port, '127.0.0.1');
