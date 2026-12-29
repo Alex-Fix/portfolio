@@ -42,6 +42,7 @@ test('serves the files for crawlers and AI tools', async ({ request }) => {
     ['/robots.txt', 'Sitemap: https://alexfix.dev/sitemap.xml'],
     ['/sitemap.xml', '<loc>https://alexfix.dev/</loc>'],
     ['/llms.txt', '# Alex Papish'],
+    ['/llms.txt', 'Alex (Oleksandr) Papish, Teesside, UK'],
     ['/3rdpartylicenses.txt', '@angular/core'],
     ['/fonts/inter-LICENSE.txt', 'SIL OPEN FONT LICENSE'],
   ]) {

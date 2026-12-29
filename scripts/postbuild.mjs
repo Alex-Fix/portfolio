@@ -18,6 +18,8 @@ writeFileSync(
 
 > ${profile.headline}
 
+${profile.fullName}, ${profile.location}. Languages: ${profile.languages.join(', ')}.
+
 ${profile.about.join('\n\n')}
 
 ## Experience
