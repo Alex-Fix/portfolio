@@ -1,4 +1,31 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+
+test('passes the automatic accessibility checks', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('#alexos .device').scrollIntoViewIfNeeded();
+  await expect(page.locator('app-os .desktop')).toBeAttached();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+
+  expect(
+    violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+  ).toEqual([]);
+});
+
+test('fits the narrowest phones and a phone on its side', async ({ page }) => {
+  for (const [width, height] of [
+    [320, 640],
+    [667, 375],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+      `${width}x${height}`,
+    ).toBeLessThanOrEqual(0);
+  }
+});
 
 test('loads under the real security headers without errors or third parties', async ({
   page,

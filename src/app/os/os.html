@@ -4,7 +4,7 @@
   <button type="button" class="lock" (click)="unlockByHand()">
     <span class="time">{{ time() }}</span>
     <span class="who">
-      <img src="img/alex-papish.jpg" alt="" width="96" height="96" />
+      <img src="img/alex-papish.webp" alt="" width="96" height="96" />
       <b>{{ profile.name }}</b>
       <span>{{ profile.jobTitle }}<br />Click or press Enter to unlock</span>
     </span>
@@ -23,7 +23,9 @@
         {{ item.label }}
       </button>
     }
-    <button type="button" class="end" aria-label="Search" (click)="search()">Search ⌘K</button>
+    <button type="button" class="end" (click)="search()">
+      Search <span aria-hidden="true">⌘K</span>
+    </button>
     <span>{{ time() }}</span>
   </div>
   @if (menu(); as name) {
