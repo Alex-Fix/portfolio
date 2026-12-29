@@ -1,6 +1,6 @@
 # portfolio
 
-Source of `alexfix.dev`, my portfolio site: Angular, prerendered to static files.
+Source of my portfolio site, **[alexfix.dev](https://alexfix.dev)**: Angular, prerendered to static files.
 
 ## Run it
 
