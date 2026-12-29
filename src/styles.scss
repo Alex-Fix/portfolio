@@ -139,3 +139,17 @@ body.in-os app-nav {
 body.in-os::before {
   display: none;
 }
+
+/* Room below the page while the cookie question is up, so it never hides what has focus. */
+html:has(app-consent .consent) {
+  scroll-padding-bottom: 12rem;
+
+  app-privacy {
+    display: block;
+    padding-bottom: 12rem;
+  }
+}
+
+body.in-os app-consent {
+  display: none;
+}
