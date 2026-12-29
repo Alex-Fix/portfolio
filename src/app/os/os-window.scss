@@ -15,7 +15,7 @@
 }
 
 .win.max {
-  top: 38px !important;
+  top: calc(var(--bar) + 6px) !important;
   left: 72px !important;
   width: calc(100% - 80px) !important;
   height: calc(100% - 46px) !important;
@@ -32,6 +32,7 @@
   font-weight: 700;
   cursor: grab;
   touch-action: none;
+  user-select: none;
 
   button {
     display: grid;
@@ -88,10 +89,10 @@
 }
 
 :host(.compact) .win {
-  top: 36px !important;
+  top: calc(var(--bar) + 4px) !important;
   left: 6px !important;
   width: calc(100% - 12px) !important;
-  height: calc(100% - 42px) !important;
+  height: calc(100% - var(--bar) - 68px) !important;
 }
 
 :host(.compact) .title {
@@ -110,4 +111,15 @@
 
 :host(.compact) .grip {
   display: none;
+}
+
+@media (pointer: coarse) {
+  .title {
+    height: 48px;
+
+    button {
+      width: 44px;
+      height: 44px;
+    }
+  }
 }

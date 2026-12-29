@@ -1,6 +1,21 @@
 import { computed, signal } from '@angular/core';
 import { AppId, appById, Rect } from './apps';
 
+export interface Size {
+  width: number;
+  height: number;
+}
+
+/** How much of a window must stay on the desktop, so it can still be dragged back. */
+const GRIP = 120;
+
+function reachable(window: Rect, x: number, y: number, desktop: Size): { x: number; y: number } {
+  return {
+    x: Math.max(GRIP - window.width, Math.min(x, desktop.width - GRIP)),
+    y: Math.max(32, Math.min(y, desktop.height - 48)),
+  };
+}
+
 export interface OsWindow extends Rect {
   id: AppId;
   z: number;
@@ -20,10 +35,11 @@ export class WindowStore {
         .sort((a, b) => b.z - a.z)[0]?.id,
   );
 
-  /** Opens an app, or brings its window back to the front. */
-  open(id: AppId, desktop: { width: number; height: number }): void {
+  /** Opens an app, or brings its window back to the front and onto the desktop. */
+  open(id: AppId, desktop: Size): void {
     if (this.list().some((w) => w.id === id)) {
       this.patch(id, { minimised: false, z: ++this.z });
+      this.fit(desktop);
       return;
     }
     const { rect } = appById(id);
@@ -35,6 +51,11 @@ export class WindowStore {
       ...all,
       { id, x, y, width, height, z: ++this.z, minimised: false, maximised: false },
     ]);
+  }
+
+  /** Pulls back every window whose title bar a smaller desktop would put out of reach. */
+  fit(desktop: Size): void {
+    this.list.update((all) => all.map((w) => ({ ...w, ...reachable(w, w.x, w.y, desktop) })));
   }
 
   focus(id: AppId): void {
@@ -58,8 +79,9 @@ export class WindowStore {
     if (current) this.patch(id, { maximised: !current.maximised });
   }
 
-  move(id: AppId, x: number, y: number): void {
-    this.patch(id, { x, y: Math.max(32, y) });
+  move(id: AppId, x: number, y: number, desktop: Size): void {
+    const current = this.list().find((w) => w.id === id);
+    if (current) this.patch(id, reachable(current, x, y, desktop));
   }
 
   resize(id: AppId, width: number, height: number): void {

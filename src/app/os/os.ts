@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  Injector,
   afterNextRender,
   computed,
   effect,
@@ -12,6 +13,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { history } from '../content/history';
 import { profile } from '../content/profile';
 import { AppContent, wallpapers } from './app-content';
 import { AppId, appById, apps, dockApps } from './apps';
@@ -27,7 +29,7 @@ const tour: [AppId, string][] = [
   ['morph', 'Morph: my biggest project. 30+ tools, nothing uploaded.'],
   ['drift', 'drift: browser video on your TV.'],
   ['git', 'The story as a commit history.'],
-  ['cv', 'Five years of it, on one page.'],
+  ['cv', 'The whole story, on one page.'],
   ['mail', 'That’s the tour. Say hello.'],
 ];
 
@@ -39,6 +41,7 @@ const tour: [AppId, string][] = [
   styleUrls: ['./os.scss', './os-window.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    tabindex: '-1',
     '[class.light]': 'light()',
     '[class.compact]': 'compact()',
     '[style.--w0]': 'wall()[0]',
@@ -46,6 +49,7 @@ const tour: [AppId, string][] = [
     '[style.--w2]': 'wall()[2]',
     '[style.--w3]': 'wall()[3]',
     '(keydown)': 'key($event)',
+    '(pointerdown)': 'outside($event)',
   },
 })
 export class Os {
@@ -53,6 +57,8 @@ export class Os {
   readonly live = input(false);
 
   protected readonly profile = profile;
+  protected readonly latest = history[0].message;
+  private readonly injector = inject(Injector);
   protected readonly dock = dockApps;
   protected readonly homeApps = apps;
   protected readonly store = new WindowStore();
@@ -118,7 +124,10 @@ export class Os {
     });
     effect(() => this.searchField()?.nativeElement.focus({ preventScroll: true }));
     afterNextRender(() => {
-      const size = new ResizeObserver(() => this.compact.set(this.host.clientWidth <= 760));
+      const size = new ResizeObserver(() => {
+        this.compact.set(this.host.clientWidth <= 760);
+        this.store.fit(this.desktop());
+      });
       size.observe(this.host);
       const tick = () =>
         this.time.set(
@@ -140,14 +149,51 @@ export class Os {
   protected open(id: AppId): void {
     this.menu.set(null);
     this.spotlight.set(false);
-    this.store.open(id, { width: this.host.clientWidth, height: this.host.clientHeight });
+    this.store.open(id, this.desktop());
+    this.focusSoon(`[data-app="${id}"]`);
   }
 
+  protected close(id: AppId): void {
+    this.store.close(id);
+    this.focusFront();
+  }
+
+  protected minimise(id: AppId): void {
+    this.store.minimise(id);
+    this.focusFront();
+  }
+
+  /** The automatic unlock on arrival: it takes no focus away from the page. */
   protected unlock(): void {
     if (!this.locked()) return;
     this.locked.set(false);
-    if (!this.welcomed && this.host.clientWidth > 760) this.open('about');
+    if (!this.welcomed && this.host.clientWidth > 760) this.store.open('about', this.desktop());
     this.welcomed = true;
+  }
+
+  protected unlockByHand(): void {
+    this.unlock();
+    this.focusFront();
+  }
+
+  private desktop() {
+    return { width: this.host.clientWidth, height: this.host.clientHeight };
+  }
+
+  /** What had focus is often gone after an action, so hand it on to something inside AlexOS. */
+  private focusSoon(selector?: string): void {
+    afterNextRender(
+      () => {
+        const target = selector ? this.host.querySelector<HTMLElement>(selector) : null;
+        (target ?? this.host).focus({ preventScroll: true });
+      },
+      { injector: this.injector },
+    );
+  }
+
+  private focusFront(): void {
+    const front = this.store.front();
+    this.focusSoon(front ? `[data-app="${front}"]` : undefined);
   }
 
   protected toggle(menu: 'os' | 'go' | 'file' | 'view'): void {
@@ -178,6 +224,7 @@ export class Os {
   protected showStep(step: number): void {
     if (step < 0 || step >= tour.length) {
       this.step.set(-1);
+      this.focusFront();
       return;
     }
     this.step.set(step);
@@ -187,36 +234,59 @@ export class Os {
 
   /** Shortcuts work only while the keyboard is inside AlexOS. */
   protected key(event: KeyboardEvent): void {
+    if (this.locked()) return;
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       this.search();
     } else if (event.key === 'Escape') {
-      if (this.spotlight()) this.spotlight.set(false);
-      else if (this.menu()) this.menu.set(null);
-      else {
+      if (this.spotlight()) this.closeSpotlight();
+      else if (this.menu()) {
+        this.menu.set(null);
+        this.focusFront();
+      } else {
         const front = this.store.front();
-        if (front) this.store.close(front);
+        if (front) this.close(front);
       }
-    } else if (this.spotlight()) {
-      const count = this.hits().length;
-      if (event.key === 'ArrowDown') this.selected.update((i) => Math.min(count - 1, i + 1));
-      else if (event.key === 'ArrowUp') this.selected.update((i) => Math.max(0, i - 1));
-      else if (event.key === 'Enter' && count) this.open(this.hits()[this.selected()].id);
-      else return;
-      event.preventDefault();
     }
+  }
+
+  /** Arrows and Enter belong to the search field only, never to whatever else has focus. */
+  protected searchKey(event: KeyboardEvent): void {
+    const count = this.hits().length;
+    if (event.key === 'ArrowDown') this.selected.update((i) => Math.min(count - 1, i + 1));
+    else if (event.key === 'ArrowUp') this.selected.update((i) => Math.max(0, i - 1));
+    else if (event.key === 'Enter' && count) this.open(this.hits()[this.selected()].id);
+    else return;
+    event.preventDefault();
+  }
+
+  protected closeSpotlight(): void {
+    this.spotlight.set(false);
+    this.focusFront();
+  }
+
+  /** A click or tap anywhere else puts Spotlight and the menus away. */
+  protected outside(event: PointerEvent): void {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.spotlight, .top')) this.spotlight.set(false);
+    if (!target.closest('.menu, .top')) this.menu.set(null);
   }
 
   /** Dragging the title bar moves a window, dragging the corner resizes it. */
   protected drag(event: PointerEvent, window: OsWindow, mode: 'move' | 'resize'): void {
-    if (window.maximised || this.compact() || (event.target as HTMLElement).closest('button'))
+    if (
+      event.button !== 0 ||
+      window.maximised ||
+      this.compact() ||
+      (event.target as HTMLElement).closest('button')
+    )
       return;
     const handle = event.currentTarget as HTMLElement;
     const start = { x: event.clientX, y: event.clientY };
     const move = (next: PointerEvent) => {
       const dx = next.clientX - start.x;
       const dy = next.clientY - start.y;
-      if (mode === 'move') this.store.move(window.id, window.x + dx, window.y + dy);
+      if (mode === 'move') this.store.move(window.id, window.x + dx, window.y + dy, this.desktop());
       else this.store.resize(window.id, window.width + dx, window.height + dy);
     };
     const stop = () => {

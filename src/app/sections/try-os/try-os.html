@@ -7,7 +7,7 @@
         <button type="button" class="enter" (click)="enter()">Open AlexOS</button>
       }
     </div>
-    <div class="device" [class.live]="live()" [attr.inert]="live() ? null : ''">
+    <div class="device" [class.live]="live()" [attr.inert]="scrolls() && !live() ? '' : null">
       @defer (on viewport) {
         <app-os [live]="live()" />
       } @placeholder {

@@ -31,6 +31,8 @@ export class TryOs {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly document = inject(DOCUMENT);
+  /** Set by the Open button: focus goes into AlexOS once it has opened. */
+  private entering = false;
 
   constructor() {
     const destroy = inject(DestroyRef);
@@ -46,12 +48,17 @@ export class TryOs {
         this.progress.set(progress);
         this.live.set(query.matches ? inside : top < view / 2 && bottom > view / 2);
         this.document.body.classList.toggle('in-os', inside);
+        if (inside && this.entering) {
+          this.entering = false;
+          setTimeout(() => this.focus('app-os'));
+        }
       };
       update();
       query.addEventListener('change', update);
       window.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
       destroy.onDestroy(() => {
+        this.document.body.classList.remove('in-os');
         query.removeEventListener('change', update);
         window.removeEventListener('scroll', update);
         window.removeEventListener('resize', update);
@@ -63,10 +70,18 @@ export class TryOs {
   protected enter(): void {
     const top = this.host.getBoundingClientRect().top + window.scrollY;
     const distance = this.host.offsetHeight - window.innerHeight;
+    this.entering = true;
     window.scrollTo({ top: top + distance * 0.8, behavior: 'smooth' });
   }
 
   protected leave(): void {
     this.document.getElementById('highlights')?.scrollIntoView({ behavior: 'smooth' });
+    this.focus('#highlights');
+  }
+
+  private focus(selector: string): void {
+    const target = this.document.querySelector<HTMLElement>(selector);
+    if (target && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target?.focus({ preventScroll: true });
   }
 }

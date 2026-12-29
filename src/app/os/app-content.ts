@@ -1,11 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { education, jobs } from '../content/experience';
+import { history } from '../content/history';
 import { profile } from '../content/profile';
 import { projects } from '../content/projects';
 import { agentic, coreSkills, otherSkills } from '../content/skills';
 import { AppId, apps } from './apps';
 import { answer, run } from './assistant';
-import { history } from './history';
 
 export const wallpapers = [
   ['#0d0a03', '#8a6414', '#3a2c08', '#a8802c'],
@@ -34,6 +43,7 @@ export class AppContent {
   readonly wallpaper = output<string[]>();
   readonly light = output<boolean>();
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   protected readonly profile = profile;
   protected readonly entries = [...jobs, ...education];
   protected readonly skills = [agentic, ...coreSkills, ...otherSkills];
@@ -60,6 +70,7 @@ export class AppContent {
       { mine: true, text: question },
       { mine: false, text: reply.text },
     ]);
+    this.toNewest();
     if (reply.open) this.openApp.emit(reply.open);
   }
 
@@ -67,6 +78,15 @@ export class AppContent {
     const reply = run(field.value);
     this.output.update((all) => `${all}~ % ${field.value}\n${reply.text}\n`);
     field.value = '';
+    this.toNewest();
     if (reply.open) this.openApp.emit(reply.open);
+  }
+
+  /** Keeps the input and the latest lines in view inside the window. */
+  private toNewest(): void {
+    setTimeout(() => {
+      const body = this.host.parentElement;
+      if (body) body.scrollTop = body.scrollHeight;
+    });
   }
 }

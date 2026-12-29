@@ -35,3 +35,30 @@ describe('WindowStore', () => {
     expect(store.windows()).toEqual([]);
   });
 });
+
+describe('WindowStore bounds', () => {
+  it('keeps a title bar reachable when dragged away or when the desktop shrinks', () => {
+    const store = new WindowStore();
+    store.open('about', desktop);
+    store.move('about', 5000, 5000, desktop);
+    expect(store.windows()[0]).toMatchObject({ x: 1160, y: 752 });
+
+    store.fit({ width: 900, height: 600 });
+    expect(store.windows()[0]).toMatchObject({ x: 780, y: 552 });
+  });
+
+  it('resizes within limits, maximises and hides all', () => {
+    const store = new WindowStore();
+    store.open('about', desktop);
+    store.resize('about', 10, 10);
+    store.toggleMaximised('about');
+    store.minimiseAll();
+
+    expect(store.windows()[0]).toMatchObject({
+      width: 300,
+      height: 160,
+      maximised: true,
+      minimised: true,
+    });
+  });
+});

@@ -1,5 +1,7 @@
 :host {
   --os-accent: #f6d77a;
+  --os-on-accent: #140f02;
+  --bar: 32px;
   position: relative;
   display: block;
   height: 100%;
@@ -16,6 +18,7 @@
 
 :host(.light) {
   --os-accent: #7a5510;
+  --os-on-accent: #fff;
   color: #1d1d1f;
 }
 
@@ -63,7 +66,8 @@ button {
   width: 100%;
   padding: 8% 1rem;
   color: #f8f1e0;
-  background: #0005;
+  background: #000b;
+  z-index: 200000;
 
   .time {
     font-size: clamp(4rem, 14vw, 7.5rem);
@@ -95,9 +99,9 @@ button {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  height: 32px;
+  height: var(--bar);
   padding: 0 0.5rem;
-  background: #0007;
+  background: #000a;
   color: #f8f1e0;
 
   button {
@@ -117,7 +121,7 @@ button {
 
 .menu {
   position: absolute;
-  top: 36px;
+  top: calc(var(--bar) + 4px);
   left: 0.5rem;
   z-index: 100001;
   min-width: 13rem;
@@ -206,8 +210,18 @@ button {
   padding: 0.5rem;
   translate: -50% 0;
 
+  .field {
+    display: flex;
+  }
+
+  .dismiss {
+    justify-content: center;
+    width: 44px;
+  }
+
   input {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     min-height: 44px;
     padding: 0 0.75rem;
     border: 0;
@@ -292,5 +306,54 @@ button {
       gap: 0.3rem;
       padding: 0;
     }
+  }
+}
+
+.desktop.locked {
+  visibility: hidden;
+}
+
+/* Gold is too faint on white for a focus ring. */
+:host(.light) :focus-visible {
+  outline-color: #7a5510;
+}
+
+:host(.light) .top {
+  background: #fffffff0;
+  color: #1d1d1f;
+}
+
+:host(.compact),
+:host(.compact.light) {
+  --bar: 44px;
+}
+
+:host(.compact) .home {
+  top: 3.5rem;
+
+  button {
+    padding: 0.2rem;
+    border-radius: 0.5rem;
+    background: #000b;
+    color: #f8f1e0;
+  }
+}
+
+/* Clear of the "Leave AlexOS" button in the corner. */
+@media (max-width: 56rem) {
+  .tour {
+    bottom: 4.5rem;
+  }
+}
+
+@media (pointer: coarse) {
+  :host {
+    --bar: 44px;
+  }
+
+  .top button,
+  .menu button {
+    min-width: 44px;
+    min-height: 44px;
   }
 }

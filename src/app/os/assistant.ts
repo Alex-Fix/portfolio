@@ -8,12 +8,8 @@ export interface Answer {
 
 /** "Ask Alex" is a fixed list of answers: no model and no network. The first match wins. */
 const answers: [RegExp, Answer][] = [
-  [
-    /homelab|proxmox|cluster/i,
-    {
-      text: 'A three-node Proxmox cluster on old laptops, managed with Terraform, Ansible and GitOps.',
-    },
-  ],
+  [/homelab|proxmox|cluster/i, { text: profile.homelab }],
+  [/hire|contact|reach|email/i, { text: `Email is the best way: ${profile.email}.`, open: 'mail' }],
   [
     /stack|skill|\.net|c#|angular|typescript|devops|kubernetes|agent/i,
     {
@@ -34,14 +30,13 @@ const answers: [RegExp, Answer][] = [
   ],
   [/drift|tv/i, { text: 'drift sends the video in your browser to your TV.', open: 'drift' }],
   [
-    /cipher|call|encrypt/i,
+    /cipher|\bcalls?\b|encrypt/i,
     {
       text: 'Cipheroom: end-to-end encrypted video calls you host yourself. Early development.',
       open: 'cipher',
     },
   ],
   [/\bcv\b|resume|experience|job/i, { text: 'Opening my CV.', open: 'cv' }],
-  [/hire|contact|reach|email/i, { text: `Email is the best way: ${profile.email}.`, open: 'mail' }],
 ];
 
 export function answer(question: string): Answer {

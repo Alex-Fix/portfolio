@@ -1,7 +1,7 @@
 <div class="wall"></div>
 
 @if (locked()) {
-  <button type="button" class="lock" (click)="unlock()">
+  <button type="button" class="lock" (click)="unlockByHand()">
     <span class="time">{{ time() }}</span>
     <span class="who">
       <img src="img/alex-papish.jpg" alt="" width="96" height="96" />
@@ -9,7 +9,9 @@
       <span>{{ profile.jobTitle }}<br />Click or press Enter to unlock</span>
     </span>
   </button>
-} @else {
+}
+
+<div class="desktop" [class.locked]="locked()">
   <div class="top">
     @for (item of menuNames; track item.id) {
       <button
@@ -37,7 +39,7 @@
       <small>Privacy</small><strong>0</strong>files uploaded by Morph
     </button>
     <button type="button" class="glass" (click)="open('git')">
-      <small>Latest commit</small><b>Morph: search, instant answers, file actions</b>
+      <small>Latest commit</small><b>{{ latest }}</b>
     </button>
     <button type="button" class="glass" (click)="open('skills')">
       <small>Core stack</small><b>.NET · Angular · DevOps</b>
@@ -86,14 +88,14 @@
       [style.height.px]="window.height"
       [style.z-index]="window.z"
       [attr.aria-label]="app(window).title"
+      [attr.data-app]="window.id"
+      tabindex="-1"
       (pointerdown)="store.focus(window.id)"
       (focusin)="store.focus(window.id)"
     >
       <div class="title" (pointerdown)="drag($event, window, 'move')">
-        <button type="button" class="close" aria-label="Close" (click)="store.close(window.id)">
-          ×
-        </button>
-        <button type="button" class="min" aria-label="Minimise" (click)="store.minimise(window.id)">
+        <button type="button" class="close" aria-label="Close" (click)="close(window.id)">×</button>
+        <button type="button" class="min" aria-label="Minimise" (click)="minimise(window.id)">
           –
         </button>
         <button
@@ -120,18 +122,38 @@
 
   @if (spotlight()) {
     <div class="spotlight glass" role="dialog" aria-label="Search AlexOS">
-      <input
-        #searchField
-        aria-label="Search apps"
-        placeholder="Search"
-        [value]="query()"
-        (input)="type(searchField.value)"
-      />
-      @for (app of hits(); track app.id) {
-        <button type="button" [class.selected]="$index === selected()" (click)="open(app.id)">
-          <img [src]="'icons/' + app.id + '.svg'" alt="" width="28" height="28" />{{ app.title }}
+      <div class="field">
+        <input
+          #searchField
+          role="combobox"
+          aria-label="Search apps"
+          aria-controls="os-hits"
+          aria-expanded="true"
+          [attr.aria-activedescendant]="hits().length ? 'os-hit-' + selected() : null"
+          placeholder="Search"
+          [value]="query()"
+          (input)="type(searchField.value)"
+          (keydown)="searchKey($event)"
+        />
+        <button type="button" class="dismiss" aria-label="Close search" (click)="closeSpotlight()">
+          ✕
         </button>
-      } @empty {
+      </div>
+      <div id="os-hits" role="listbox" aria-label="Apps">
+        @for (app of hits(); track app.id) {
+          <button
+            type="button"
+            role="option"
+            [id]="'os-hit-' + $index"
+            [attr.aria-selected]="$index === selected()"
+            [class.selected]="$index === selected()"
+            (click)="open(app.id)"
+          >
+            <img [src]="'icons/' + app.id + '.svg'" alt="" width="28" height="28" />{{ app.title }}
+          </button>
+        }
+      </div>
+      @if (!hits().length) {
         <p>Nothing found.</p>
       }
     </div>
@@ -146,4 +168,4 @@
       <button type="button" aria-label="End tour" (click)="showStep(-1)">✕</button>
     </div>
   }
-}
+</div>
