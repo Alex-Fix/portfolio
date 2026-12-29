@@ -17,7 +17,7 @@ export const projects: Project[] = [
       { label: 'Open', url: 'https://morph.alexfix.dev' },
       { label: 'Code', url: 'https://github.com/Alex-Fix/morph' },
     ],
-    image: 'img/morph.png',
+    image: 'img/morph.webp',
   },
   {
     name: 'drift',
@@ -25,7 +25,7 @@ export const projects: Project[] = [
     description: 'Send the video in your browser to your TV.',
     tags: ['AirPlay', 'Chromecast', 'Android TV'],
     links: [{ label: 'Code', url: 'https://github.com/Alex-Fix/drift' }],
-    image: 'img/drift.png',
+    image: 'img/drift.webp',
   },
   {
     name: 'Cipheroom',

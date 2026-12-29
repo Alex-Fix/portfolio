@@ -1,6 +1,6 @@
 @switch (app()) {
   @case ('about') {
-    <img class="photo" src="img/alex-papish.jpg" [alt]="profile.fullName" width="96" height="96" />
+    <img class="photo" src="img/alex-papish.webp" [alt]="profile.fullName" width="96" height="96" />
     <h3 class="big">{{ profile.name }}</h3>
     <p class="muted">{{ profile.about[0] }}</p>
     <button type="button" class="pill" (click)="openApp.emit('mail')">Get in touch</button>

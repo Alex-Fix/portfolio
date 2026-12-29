@@ -18,3 +18,10 @@
 # The font name has no hash.
 /fonts/*
   Cache-Control: public, max-age=604800
+
+# Images and icons change rarely.
+/img/*
+  Cache-Control: public, max-age=604800
+
+/icons/*
+  Cache-Control: public, max-age=604800
