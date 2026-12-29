@@ -4,7 +4,7 @@
       <h2 id="alexos-title">Don’t just read it. <span class="gold">Use it.</span></h2>
       <p class="dim">Everything above, as an operating system.</p>
       @if (scrolls() && !live()) {
-        <button type="button" class="enter" (click)="enter()">Open AlexOS</button>
+        <button type="button" class="enter halo" (click)="enter()">Open AlexOS</button>
       }
     </div>
     <div class="device" [class.live]="live()" [attr.inert]="scrolls() && !live() ? '' : null">

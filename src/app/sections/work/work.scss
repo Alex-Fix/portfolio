@@ -68,18 +68,10 @@ h3 {
   display: block;
   width: 100%;
   height: auto;
-  max-height: clamp(8rem, 100svh - 28rem, 46svh);
+  max-height: clamp(8rem, 100svh - 32rem, 46svh);
   margin-top: 0.75rem;
   object-fit: cover;
   object-position: top;
   border-radius: 1rem;
   filter: sepia(0.25);
-}
-
-.mark {
-  display: block;
-  width: clamp(8.125rem, 22vw, 15rem);
-  height: auto;
-  margin-left: auto;
-  filter: drop-shadow(0 30px 40px #000c);
 }

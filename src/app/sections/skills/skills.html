@@ -1,6 +1,6 @@
 <section class="wrap" id="skills" aria-labelledby="skills-title">
   <h2 id="skills-title">Skills.</h2>
-  <div class="card lead">
+  <div class="card lead" appGlow>
     <h3>{{ agentic.name }}</h3>
     <p class="dim">{{ agentic.detail }}</p>
   </div>
@@ -8,7 +8,7 @@
     <h3 class="group">{{ group.title }}</h3>
     <ul class="cards">
       @for (skill of group.skills; track skill.name) {
-        <li class="card" [class.core]="group.title === 'Core'">
+        <li class="card" appGlow [class.core]="group.title === 'Core'">
           <h4>{{ skill.name }}</h4>
           @if (skill.detail) {
             <p class="dim">{{ skill.detail }}</p>

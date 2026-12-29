@@ -2,7 +2,7 @@
   <h2 id="highlights-title">Get the highlights.</h2>
   <ul class="cards">
     @for (item of highlights; track item.title) {
-      <li class="card" (pointermove)="light($event)">
+      <li class="card" appGlow>
         <h3>{{ item.title }}</h3>
         <p class="dim">{{ item.text }}</p>
         <p class="figure gold">{{ item.figure }}</p>
