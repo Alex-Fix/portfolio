@@ -435,3 +435,21 @@ button {
     min-height: 44px;
   }
 }
+
+/*
+ * While the laptop is still opening, the desktop only has to look right: blurring what is behind
+ * the glass on every frame of a 3D transform is what made the opening stutter.
+ */
+:host(.idle) .lock {
+  background: #000a;
+  backdrop-filter: none;
+}
+
+:host(.idle) .glass {
+  background-color: #14110af5;
+  backdrop-filter: none;
+}
+
+:host(.light.idle) .glass {
+  background-color: #fff;
+}
