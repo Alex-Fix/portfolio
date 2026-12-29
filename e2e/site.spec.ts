@@ -5,7 +5,7 @@ test('passes the automatic accessibility checks', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.locator('#alexos .device').scrollIntoViewIfNeeded();
-  await expect(page.locator('app-os .desktop')).toBeAttached();
+  await expect(page.locator('app-os .top')).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).analyze();
 
   expect(
